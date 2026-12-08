@@ -8263,7 +8263,7 @@ function doSearch() {
       // 38. Özel yıl filtresi
       const yearOk = !_customYearFilter || (b.year && (!_customYearFilter.max || b.year <= _customYearFilter.max));
       const kidsExplicit = activeFilter === 'Çocuk' || activeGenres.has('Çocuk') || _originFilter === 'Çocuk';
-      const kidsOk = _kidsMode ? (isChildBook(b) && kidsAgeOk(b)) : (inclKids || kidsExplicit || !isChildBook(b));
+      const kidsOk = _kidsMode ? (isChildBook(b) && kidsAgeOk(b)) : (inclKids || kidsExplicit || !!q || !isChildBook(b));
       const qfOk = qfPass(b);
       return match && genreOk && multiGenreOk && newOk && pageOk && ratingOk && tagOk && publisherOk && priceOk && noraOk && artefaktOk && satistaOk && originOk && timeOk && yearOk && excludeOk && kidsOk && qfOk;
     });
