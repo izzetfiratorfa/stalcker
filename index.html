@@ -1759,6 +1759,65 @@ body.dark .author-book-row:hover { background:rgba(255,255,255,0.04); }
 
 #eeToast { position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#0a0a0a;border:1px solid #1a5a1a;color:#39ff14;font-family:'Courier Prime',monospace;font-size:0.72rem;letter-spacing:2px;padding:8px 18px;z-index:800;display:none;animation:slideUp 0.3s ease; }
 #offlineBanner { display:none;position:fixed;top:0;left:0;right:0;background:#c84040;color:#fff;font-family:'Courier Prime',monospace;font-size:0.72rem;letter-spacing:2px;padding:6px 16px;text-align:center;z-index:900; }
+
+/* ===== V2: seri ekleme · çocuk köşesi · hızlı filtreler ===== */
+.nv-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+.nv-ov.open{display:flex}
+.nv-box{position:relative;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);max-width:760px;width:100%;padding:20px;margin:auto;font-family:'Courier Prime',monospace}
+.nv-box h2{font-family:'Playfair Display',serif;font-size:1.25rem;margin:0 0 4px}
+.nv-x{position:absolute;top:10px;right:12px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--ink-faint)}
+.nv-hint{font-size:.7rem;color:var(--ink-faint);margin:0 0 14px;line-height:1.6}
+.nv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+.nv-grid label,.nv-lbl{display:flex;flex-direction:column;gap:3px;font-size:.62rem;letter-spacing:1px;color:var(--ink-faint);text-transform:uppercase}
+.nv-box input[type=text],.nv-box input[type=number],.nv-box input:not([type]),.nv-box select{font-family:'Courier Prime',monospace;font-size:.82rem;padding:7px 8px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);box-sizing:border-box;width:100%;text-transform:none;letter-spacing:0}
+.nv-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.7rem;margin:6px 0 12px}
+.nv-row label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.nv-row select{width:auto}
+.nv-add{display:flex;gap:6px;align-items:stretch;border-top:2px solid var(--ink);padding-top:14px;margin-top:6px}
+.nv-add #serTitle{flex:1}
+.nv-add #serQty{width:64px;flex:none;text-align:center}
+.nv-btn{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font-family:'Courier Prime',monospace;font-size:.72rem;letter-spacing:1px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.nv-btn.primary{background:var(--black);color:var(--white)}
+.nv-btn:disabled{opacity:.55;cursor:wait}
+.nv-small{font-size:.66rem;color:var(--ink-faint);display:flex;gap:6px;align-items:center;margin:8px 0;cursor:pointer}
+#serList,#kmList{margin-top:10px;max-height:44vh;overflow-y:auto}
+.nv-item{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px dashed var(--border);font-size:.78rem}
+.nv-item .nv-t{flex:1;min-width:0}
+.nv-item .nv-t b{font-family:'Playfair Display',serif;font-weight:600;font-size:.88rem}
+.nv-sub{display:block;font-size:.62rem;color:var(--ink-faint);margin-top:2px}
+.nv-warn{color:#b8651b}
+.nv-qty{display:flex;align-items:center;gap:4px}
+.nv-qty button{width:24px;height:24px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-size:.9rem;line-height:1}
+.nv-qty span{min-width:20px;text-align:center}
+.nv-rm{background:none;border:none;color:#c84040;cursor:pointer;font-size:1rem}
+.nv-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.nv-foot .grow{flex:1;font-size:.7rem;color:var(--ink-faint)}
+
+/* hızlı filtre çipleri */
+#quickChips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.qc{font-family:'Courier Prime',monospace;font-size:.68rem;letter-spacing:1px;padding:5px 11px;border:1px solid var(--border-dark);background:none;color:var(--ink-faint);cursor:pointer;border-radius:0}
+.qc.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#smartInfo,#kidsHint{display:none;max-width:600px;margin:8px auto 0;padding:0 20px;font-family:'Courier Prime',monospace;font-size:.7rem;color:var(--ink-faint);letter-spacing:.5px}
+#kidsHint span{cursor:pointer;color:var(--zone-sepia);text-decoration:underline}
+
+/* çocuk köşesi */
+#kidsCornerCard{display:none;max-width:600px;margin:14px auto 0;padding:14px 18px;border:2px solid #d99a1e;background:#fff7e0;color:#4a3300;cursor:pointer;font-family:'Courier Prime',monospace;box-shadow:4px 4px 0 #d99a1e;align-items:center;gap:12px}
+#kidsCornerCard .kc-t{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700}
+#kidsCornerCard .kc-s{font-size:.66rem;opacity:.8;margin-top:2px}
+#kidsCornerCard .kc-i{font-size:1.8rem}
+#kidsBar{display:none;max-width:760px;margin:12px auto 0;padding:12px 16px;border:2px solid #d99a1e;background:#fff7e0;color:#4a3300;font-family:'Courier Prime',monospace}
+body.kids-mode #kidsBar{display:block}
+#kidsBar .kb-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#kidsBar .kb-t{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700}
+#kidsBar .kb-back{background:none;border:1.5px solid #4a3300;color:#4a3300;font-family:'Courier Prime',monospace;font-size:.68rem;padding:5px 10px;cursor:pointer}
+#kidsBar .kb-chips{display:flex;gap:6px;flex-wrap:wrap}
+#kidsBar .kb-chip{font-family:'Courier Prime',monospace;font-size:.78rem;padding:7px 13px;border:2px solid #d99a1e;background:#fff;color:#4a3300;cursor:pointer;border-radius:18px}
+#kidsBar .kb-chip.on{background:#d99a1e;color:#fff}
+body.kids-mode #quickChips,body.kids-mode #discoveryLinksRow{display:none!important}
+body.kids-mode #resultsSection .book-title{font-size:1.12rem}
+body.kids-mode #resultsSection .book-card{border-radius:12px}
+body.kids-mode #searchInput{font-size:1.05rem}
+
 </style>
 </head>
 <body>
@@ -2169,6 +2228,19 @@ if (!navigator.onLine) document.getElementById('offlineBanner').style.display='b
     </div>
     <!-- Son aramalar -->
     <div id="recentSearchesRow" style="display:none;margin-top:6px;min-height:22px;"></div>
+    <!-- Hızlı filtre çipleri -->
+    <div id="quickChips">
+      <button class="qc" data-k="shelf" onclick="toggleQf('shelf')">Rafta var</button>
+      <button class="qc" data-k="p100" onclick="toggleQf('p100')">₺100 altı</button>
+      <button class="qc" data-k="short" onclick="toggleQf('short')">200 sayfa altı</button>
+      <button class="qc" data-k="fresh" onclick="toggleQf('fresh')">⚡ Yeni gelen</button>
+    </div>
+    <!-- Çocuk Köşesi -->
+    <div id="kidsCornerCard" onclick="enterKidsMode()" role="button">
+      <span class="kc-i">🧸</span>
+      <div><div class="kc-t">Çocuk Köşesi <span id="kidsCornerCount" style="font-weight:400;font-size:.75rem"></span></div><div class="kc-s">Masallar, resimli kitaplar — yaş grubuna göre gez</div></div>
+    </div>
+    <div id="kidsBar"></div>
     <!-- Sade keşif linkleri -->
     <div id="discoveryLinksRow" style="display:flex;gap:16px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
       <span data-feature="serendipity" onclick="doSerendipity()" style="font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:1.5px;color:#888;cursor:pointer;text-transform:uppercase;" onmouseover="this.style.color='#ccc'" onmouseout="this.style.color='#888'">✦ Serendipity</span>
@@ -2180,6 +2252,8 @@ if (!navigator.onLine) document.getElementById('offlineBanner').style.display='b
 
   <!-- Sonuçlar — arama kutusunun HEMEN altında -->
   <div class="did-you-mean" id="didYouMean" style="display:none;"></div>
+  <div id="smartInfo"></div>
+  <div id="kidsHint"></div>
   <div class="results-section" id="resultsSection">
     <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
       <div class="results-title" id="resultsTitle" style="flex:1;margin-bottom:0;"></div>
@@ -2625,6 +2699,7 @@ if (!navigator.onLine) document.getElementById('offlineBanner').style.display='b
       <div style="display:flex;gap:8px;position:relative;">
         <button class="btn-add" onclick="openModal()">+ Yeni Kitap Ekle</button>
         <button class="btn-add" onclick="openBulkModal()" style="background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);">⊞ Toplu Ekle</button>
+        <button class="btn-add" onclick="openSerialAdd()" style="background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);">⚡ Seri Ekle</button>
         <button onclick="showKapanis()" title="Kapanış raporu" class="admin-header-btn">🌙 Kapanış</button>
         <button onclick="openAdminGlobalSearch()" title="Tüm komutlar (Ctrl+K)" id="adminMoreBtn" class="admin-header-btn">⋮ Daha Fazla</button>
         <button onclick="lockAdmin()" title="Çıkış" style="background:none;border:1px solid #c84040;color:#c84040;font-family:'Courier Prime',monospace;font-size:0.7rem;padding:7px 12px;cursor:pointer;letter-spacing:1px;">⏻ Çıkış</button>
@@ -2769,6 +2844,7 @@ if (!navigator.onLine) document.getElementById('offlineBanner').style.display='b
         <button class="bulk-btn" onclick="bulkFetchCovers()">🖼 Kapak Çek</button>
         <button class="bulk-btn" onclick="bulkEnrichOpenLibrary()">📡 Zenginleştir</button>
         <button class="bulk-btn" onclick="bulkDuplicate()">⧉ Çoğalt</button>
+        <button class="bulk-btn" onclick="kidsMarkSelected()">🧸 Çocuk</button>
         <button class="bulk-btn" onclick="bulkEditField()">✎ Alan Düzenle</button>
         <button class="bulk-btn" onclick="bulkAddToCollection()">📂 Koleksiyona Ekle</button>
         <button class="bulk-btn" onclick="printLabels()">🏷 Etiket Bas</button>
@@ -5234,7 +5310,7 @@ function buildAutocomplete(raw) {
 
   // 1. Kitap eşleşmeleri — öncelik
   const bookMatches = books.filter(b =>
-    b.genre !== 'gizli-raf' && b.status !== 'satildi' && b.status !== 'ev-koleksiyon' &&
+    b.genre !== 'gizli-raf' && b.status !== 'satildi' && b.status !== 'ev-koleksiyon' && (!_kidsMode || isChildBook(b)) &&
     (fuzzyMatch(b.title, q) || normalize(b.title||'').startsWith(q) || fuzzyMatch(b.author, q))
   ).slice(0, 8);
 
@@ -8128,9 +8204,9 @@ function doSearch() {
   const pMin = parseInt(document.getElementById('pageMin')?.value) || null;
   const pMax = parseInt(document.getElementById('pageMax')?.value) || null;
 
-  if (!q && activeFilter === 'Tümü' && activeGenres.size === 0 && !pMin && !pMax && minRating === 0 && !activeTag && !document.getElementById('filterPublisher')?.value) {
+  if (!q && activeFilter === 'Tümü' && activeGenres.size === 0 && !pMin && !pMax && minRating === 0 && !activeTag && !document.getElementById('filterPublisher')?.value && !_kidsMode && !qfActive()) {
     if (!books.length) { container.innerHTML = ''; titleEl.textContent = ''; return; }
-    const shuffled = [...books].filter(b=>b.genre!=='gizli-raf'&&b.status!=='satildi'&&b.status!=='ev-koleksiyon').sort(() => Math.random() - 0.5).slice(0, 3);
+    const shuffled = [...books].filter(b=>b.genre!=='gizli-raf'&&b.status!=='satildi'&&b.status!=='ev-koleksiyon'&&!isChildBook(b)).sort(() => Math.random() - 0.5).slice(0, 3);
     titleEl.textContent = 'bugün için üç öneri';
     try {
       container.innerHTML = shuffled.map(renderBookCard).join('');
@@ -8143,10 +8219,10 @@ function doSearch() {
   showTerminal(terminalMsg('scanning'), '#2a7a2a');
   setTimeout(() => {
     const activePublisher = document.getElementById('filterPublisher')?.value || '';
-    let filtered = books.filter(b => {
+    const runFilter = (matcher, inclKids) => books.filter(b => {
       if (b.genre === 'gizli-raf') return false;
       if (b.status === 'satildi') return false;
-      const match = !q || fuzzyMatch(b.title + ' ' + b.author + ' ' + (b.publisher||'') + ' ' + (b.tags||'') + ' ' + (b.isbn||''), q);
+      const match = !q || matcher(b);
       const genreOk = activeFilter === 'Tümü' || (b.genre||'').split(',').map(g=>g.trim()).includes(activeFilter);
       const multiGenreOk = activeGenres.size === 0 || [...activeGenres].every(g => (b.genre||'').split(',').map(x=>x.trim()).includes(g));
       const newOk = !filterNewActive || isNewBook(b);
@@ -8172,8 +8248,27 @@ function doSearch() {
       })();
       // 38. Özel yıl filtresi
       const yearOk = !_customYearFilter || (b.year && (!_customYearFilter.max || b.year <= _customYearFilter.max));
-      return match && genreOk && multiGenreOk && newOk && pageOk && ratingOk && tagOk && publisherOk && priceOk && noraOk && artefaktOk && satistaOk && originOk && timeOk && yearOk && excludeOk;
+      const kidsExplicit = activeFilter === 'Çocuk' || activeGenres.has('Çocuk') || _originFilter === 'Çocuk';
+      const kidsOk = _kidsMode ? (isChildBook(b) && kidsAgeOk(b)) : (inclKids || kidsExplicit || !isChildBook(b));
+      const qfOk = qfPass(b);
+      return match && genreOk && multiGenreOk && newOk && pageOk && ratingOk && tagOk && publisherOk && priceOk && noraOk && artefaktOk && satistaOk && originOk && timeOk && yearOk && excludeOk && kidsOk && qfOk;
     });
+    let filtered = runFilter(b => fuzzyMatch(bookSearchText(b), q));
+    let smartNote = '';
+    if (q && filtered.length < 3) {
+      const sm = smartSearch(q, runFilter);
+      if (sm && sm.results.length > filtered.length) { filtered = sm.results; smartNote = sm.note; }
+    }
+    if (q && !filtered.length && q.length >= 3) {
+      const ty = runFilter(b => typoMatch(b, q));
+      if (ty.length) { filtered = ty; smartNote = 'Yazımı düzelttik — “' + q + '” için en yakın sonuçlar'; }
+    }
+    if (q && !filtered.length && !_kidsMode) {
+      const kf = runFilter(b => fuzzyMatch(bookSearchText(b), q), true);
+      if (kf.length) { filtered = kf; smartNote = 'Çocuk Köşesi’nden sonuçlar'; }
+    }
+    setSmartInfo(smartNote);
+    updateKidsHint(q);
 
     const didYouMeanEl = document.getElementById('didYouMean');
     if (!filtered.length && q && q.length >= 3) {
@@ -8183,11 +8278,12 @@ function doSearch() {
         didYouMeanEl.innerHTML = `> Bunu mu demek istedin? <span onclick="document.getElementById('searchInput').value='${suggestion.replace(/'/g,"\'")}';doSearch()">"${suggestion}"</span>`;
       }
       if (q) missedSearchLog[q] = (missedSearchLog[q] || 0) + 1;
+      logMissRemote(q);
       showTerminal(terminalMsg('notFound'), '#1a5a1a');
       const notifyHtml = currentUser
         ? `<div class="notify-box"><p>Bu kitap sistemde yok.</p><button class="btn-notify" onclick="subscribeNotify('${q.replace(/'/g,"\'")}')">★ Haberdar Et</button></div>`
         : `<div class="notify-box"><p>Bu kitap sistemde yok.</p><div class="notify-row"><input class="notify-input" id="notifyEmail" placeholder="email@example.com" type="email"><button class="btn-notify" onclick="subscribeNotifyGuest('${q.replace(/'/g,"\'")}')">Haberdar Et</button></div></div>`;
-      container.innerHTML = '<div style="text-align:center;padding:32px 20px 8px;font-family:Courier Prime,monospace;"><div style="color:#1a5a1a;font-size:0.85rem;letter-spacing:2px;line-height:2">> ' + terminalMsg('notFound') + '<br><span style="color:#0d3a0d;font-size:0.72rem">sector: ' + (q||'unknown') + '</span></div></div>' + notifyHtml;
+      container.innerHTML = '<div style="text-align:center;padding:32px 20px 8px;font-family:Courier Prime,monospace;"><div style="color:#1a5a1a;font-size:0.85rem;letter-spacing:2px;line-height:2">> ' + terminalMsg('notFound') + '<br><span style="color:#0d3a0d;font-size:0.72rem">sector: ' + (q||'unknown') + '</span></div></div>' + notifyHtml + noraRequestHtml(q);
       return;
     } else if (didYouMeanEl) { didYouMeanEl.style.display = 'none'; }
 
@@ -8199,6 +8295,7 @@ function doSearch() {
         const missed = JSON.parse(localStorage.getItem('nora_missed_searches') || '{}');
         missed[q] = (missed[q] || 0) + 1;
         localStorage.setItem('nora_missed_searches', JSON.stringify(missed));
+        logMissRemote(q);
         container.innerHTML = renderZeroResults(q);
       } else {
         // Filtreli sıfır — arama yok ama filtre uygulanmış
@@ -9060,8 +9157,8 @@ let barcodeStream = null;
 let barcodeInterval = null;
 let barcodeAdminMode = false;
 
-function openBarcodeScanner() { barcodeAdminMode = false; _openBarcode(); }
-function openBarcodeScannerAdmin() { barcodeAdminMode = true; _openBarcode(); }
+function openBarcodeScanner() { window.__serialScan = null; barcodeAdminMode = false; _openBarcode(); }
+function openBarcodeScannerAdmin() { window.__serialScan = null; barcodeAdminMode = true; _openBarcode(); }
 
 async function _openBarcode() {
   document.getElementById('barcodeOverlay').classList.add('open');
@@ -9160,6 +9257,7 @@ function closeBarcodeScanner() {
 }
 
 async function handleScannedISBN(isbn) {
+  if (window.__serialScan) { return window.__serialScan(isbn); }
   if (barcodeAdminMode) {
     // Admin formuna yaz ve Open Library'den doldur
     document.getElementById('fIsbn').value = isbn;
@@ -14404,6 +14502,7 @@ function renderZeroResults(q) {
     <div style="font-family:'Courier Prime',monospace;font-size:0.72rem;color:var(--ink-faint);margin-bottom:20px;">Belki henüz gelmedi, belki az önce gitti.</div>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
       <button onclick="addMissedToTemin('${q.replace(/'/g,"\\'")}');" style="background:var(--zone-deep);border:1px solid var(--zone-phosphor);color:var(--zone-phosphor);font-family:'Courier Prime',monospace;font-size:0.72rem;padding:9px 16px;cursor:pointer;letter-spacing:1px;">📋 Temin Listesine Ekle</button>
+      <button onclick="requestFromNora(decodeURIComponent('${encodeURIComponent(q)}'))" style="background:none;border:1px solid var(--ink);color:var(--ink);font-family:'Courier Prime',monospace;font-size:0.72rem;padding:9px 16px;cursor:pointer;letter-spacing:1px;">💬 Nora'dan İste</button>
       <button onclick="clearShelfFilter()" style="background:none;border:1px solid var(--border-dark);color:var(--ink-faint);font-family:'Courier Prime',monospace;font-size:0.72rem;padding:9px 16px;cursor:pointer;letter-spacing:1px;">✕ Aramayı Temizle</button>
     </div>
     ${sug}
@@ -24191,6 +24290,594 @@ function observeLazyImages() {
     if (v) showView(v);
   });
 })();
+
+/* =====================================================================
+   V2 — SERİ EKLEME · ÇOCUK KÖŞESİ · AKILLI ARAMA · HIZLI FİLTRELER
+   Şema değişikliği YOK: yaş grubu "yaş:4-6" etiketiyle, çocuk kitabı
+   "Çocuk" türüyle tutulur. Kitap nesnelerine özellik eklenmez.
+   ===================================================================== */
+const NORA_WA = '905529358912';
+const KIDS_AGES = [{k:'0-3',l:'0–3 yaş'},{k:'4-6',l:'4–6 yaş'},{k:'7-10',l:'7–10 yaş'},{k:'11+',l:'11+ yaş'}];
+let _kidsMode = false, _kidsAge = '', _kidsPrevView = null;
+const _qf = { shelf:false, p100:false, short:false, fresh:false };
+
+function nvEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function nvV(id){ const e=document.getElementById(id); return e?String(e.value||'').trim():''; }
+function nvTags(b){ return (b.tags||'').split(',').map(t=>t.trim()).filter(Boolean); }
+function nvLive(b){ return b && b.genre!=='gizli-raf' && b.status!=='satildi' && b.status!=='ev-koleksiyon'; }
+
+/* ---------- Çocuk kitabı tespiti ---------- */
+const CHILD_TAGS = new Set(['cocuk','cocuk kitabi','cocuk klasigi','cocuk edebiyati','resimli cocuk kitabi','okul oncesi']);
+const CHILD_GENRES = new Set(['cocuk','cocuk edebiyati','cocuk kitabi']);
+function childAgeOf(b){
+  for (const t of nvTags(b)) {
+    const m = normalize(t).match(/^yas\s*:\s*(0-3|4-6|7-10|11\+?)$/);
+    if (m) return m[1]==='11' ? '11+' : m[1];
+  }
+  return '';
+}
+function isChildBook(b){
+  if (!b) return false;
+  if ((b.genre||'').split(',').some(g=>CHILD_GENRES.has(normalize(g.trim())))) return true;
+  return nvTags(b).some(t=>{ const n=normalize(t); return CHILD_TAGS.has(n) || /^yas\s*:/.test(n); });
+}
+function kidsAgeOk(b){
+  if (!_kidsAge) return true;
+  const a = childAgeOf(b);
+  return _kidsAge==='?' ? !a : a===_kidsAge;
+}
+function kidsBooks(){ return books.filter(b=>nvLive(b) && isChildBook(b)); }
+
+function updateKidsCard(){
+  const card = document.getElementById('kidsCornerCard'); if (!card) return;
+  const n = kidsBooks().length;
+  const cnt = document.getElementById('kidsCornerCount');
+  if (cnt) cnt.textContent = n + ' kitap';
+  card.style.display = (n>0 && !_kidsMode) ? 'flex' : 'none';
+}
+function renderKidsBar(){
+  const bar = document.getElementById('kidsBar'); if (!bar) return;
+  const kb = kidsBooks();
+  const cnt = {}; let unk = 0;
+  kb.forEach(b=>{ const a=childAgeOf(b); if(a) cnt[a]=(cnt[a]||0)+1; else unk++; });
+  const chip = (k,l,n)=>`<button class="kb-chip ${_kidsAge===k?'on':''}" onclick="setKidsAge('${k}')">${l}${n!=null?' ('+n+')':''}</button>`;
+  bar.innerHTML = `<div class="kb-top"><div class="kb-t">🧸 Çocuk Köşesi</div><button class="kb-back" onclick="exitKidsMode()">← Tüm Kitaplar</button></div>
+    <div class="kb-chips">${chip('','Hepsi',kb.length)}${KIDS_AGES.map(a=>chip(a.k,a.l,cnt[a.k]||0)).join('')}${unk?chip('?','Yaşı belirsiz',unk):''}</div>`;
+}
+function setKidsAge(k){ _kidsAge=k; renderKidsBar(); doSearch(); }
+function enterKidsMode(q){
+  _kidsMode = true; _kidsAge = '';
+  document.body.classList.add('kids-mode');
+  const inp = document.getElementById('searchInput');
+  if (inp) { inp.value = q||''; inp.placeholder = 'çocuk kitabı ara...'; }
+  activeFilter = 'Tümü'; activeGenres.clear(); activeTag = null;
+  Object.keys(_qf).forEach(k=>_qf[k]=false); syncQf();
+  if (_kidsPrevView===null) _kidsPrevView = _cardView;
+  try { setCardView('grid'); } catch(e){}
+  const card = document.getElementById('kidsCornerCard'); if (card) card.style.display='none';
+  try { buildFilters(); } catch(e){}
+  renderKidsBar(); doSearch();
+}
+function exitKidsMode(){
+  _kidsMode = false; _kidsAge = '';
+  document.body.classList.remove('kids-mode');
+  const inp = document.getElementById('searchInput');
+  if (inp) { inp.value=''; inp.placeholder='kitap, yazar veya tür ara...'; }
+  try { setCardView(_kidsPrevView||'normal'); } catch(e){}
+  _kidsPrevView = null;
+  updateKidsCard(); doSearch();
+}
+function updateKidsHint(q){
+  const el = document.getElementById('kidsHint'); if (!el) return;
+  if (_kidsMode || !q) { el.style.display='none'; return; }
+  const n = books.filter(b=>nvLive(b) && isChildBook(b) && fuzzyMatch(bookSearchText(b), q)).length;
+  if (!n) { el.style.display='none'; return; }
+  el.innerHTML = `🧸 ${n} çocuk kitabı da eşleşiyor — <span onclick="enterKidsMode(decodeURIComponent('${encodeURIComponent(q)}'))">Çocuk Köşesi'nde gör →</span>`;
+  el.style.display = 'block';
+}
+function setSmartInfo(note){
+  const el = document.getElementById('smartInfo'); if (!el) return;
+  if (!note) { el.style.display='none'; el.textContent=''; return; }
+  el.textContent = '✦ ' + note; el.style.display='block';
+}
+
+/* ---------- Hızlı filtre çipleri ---------- */
+function qfActive(){ return Object.values(_qf).some(Boolean); }
+function qfPass(b){
+  if (_qf.shelf && !(b.status==='yerlesik' || b.status==='satista')) return false;
+  if (_qf.p100 && !(b.price && b.price<=100)) return false;
+  if (_qf.short && !(parseInt(b.pages)>0 && parseInt(b.pages)<=200)) return false;
+  if (_qf.fresh && !isNewBook(b)) return false;
+  return true;
+}
+function syncQf(){
+  document.querySelectorAll('#quickChips .qc').forEach(el=>el.classList.toggle('on', !!_qf[el.dataset.k]));
+}
+function toggleQf(k){ _qf[k]=!_qf[k]; syncQf(); doSearch(); }
+
+/* ---------- Yazım toleransı ---------- */
+const _tokCache = new WeakMap();
+function bookTokens(b){
+  let t = _tokCache.get(b);
+  if (!t) {
+    t = normalize([b.title,b.author,b.publisher,b.tags,b.genre].filter(Boolean).join(' ')).split(/[^a-z0-9]+/).filter(Boolean);
+    _tokCache.set(b,t);
+  }
+  return t;
+}
+function bookSearchText(b){
+  return (b.title||'')+' '+(b.author||'')+' '+(b.publisher||'')+' '+(b.tags||'')+' '+(b.genre||'')+' '+(b.isbn||'');
+}
+function editDist(a,b,max){
+  const la=a.length, lb=b.length;
+  if (Math.abs(la-lb)>max) return max+1;
+  let prev2=null, prev=new Array(lb+1), cur=new Array(lb+1);
+  for (let j=0;j<=lb;j++) prev[j]=j;
+  for (let i=1;i<=la;i++){
+    cur[0]=i; let rowMin=i;
+    for (let j=1;j<=lb;j++){
+      const cost = a[i-1]===b[j-1] ? 0 : 1;
+      let v = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+cost);
+      if (i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) v=Math.min(v, prev2[j-2]+1);
+      cur[j]=v; if (v<rowMin) rowMin=v;
+    }
+    if (rowMin>max) return max+1;
+    prev2=prev; prev=cur; cur=new Array(lb+1);
+  }
+  return prev[lb];
+}
+function wordTypoMatch(tokens, w){
+  if (w.length<3) return tokens.some(t=>t.startsWith(w));
+  const md = w.length<=4 ? 1 : (w.length<=8 ? 1 : 2);
+  return tokens.some(t=>{
+    if (t.includes(w)) return true;
+    if (w.length<4) return false;
+    if (editDist(t,w,md)<=md) return true;
+    return t.length>w.length && editDist(t.slice(0,w.length),w,1)<=1;
+  });
+}
+function typoMatch(b,q){
+  const words = normalize(q).split(/\s+/).filter(w=>w.length>=2);
+  if (!words.length) return false;
+  const tokens = bookTokens(b);
+  return words.every(w=>wordTypoMatch(tokens,w));
+}
+
+/* ---------- Anlamsal arama ("hüzünlü kısa roman") ---------- */
+const SM_STOP = new Set(['bir','icin','kitap','kitabi','kitaplar','kitabim','okumak','istiyorum','oneri','onerir','gunu','gun','gibi','olsun','ile','ve','bi','bana','var','mi','mu','bulur','aratiyorum']);
+const SM_MOODS = [
+  { keys:['huzun','huzunlu','kederli','melankol','hazin','gozyasi'], label:'hüzünlü', terms:['huzun','melankoli','keder','yas','kayip','yalnizlik','ayrilik','matem','aci'] },
+  { keys:['neseli','komik','guldur','eglenceli','mizah','hafif'], label:'neşeli', terms:['mizah','komedi','hiciv','ironi','eglenceli','guldurucu','nese'] },
+  { keys:['karanlik','kasvetli','kasvet','karamsar','umutsuz'], label:'karanlık', terms:['karanlik','kasvet','distopya','olum','umutsuzluk','kabus','korku','gotik'] },
+  { keys:['yagmur','sonbahar','kis','sessiz','sakin','huzurlu','dinlendirici'], label:'sakin / yağmurlu gün', terms:['huzur','sessizlik','yalnizlik','nostalji','melankoli','dingin','sonbahar','dogal','sakin'] },
+  { keys:['ask','romantik','sevgili','tutku'], label:'aşk', terms:['ask','romantik','tutku','sevgi','iliski','sevgili'] },
+  { keys:['savas','cephe','asker'], label:'savaş', terms:['savas','catisma','cephe','asker','isgal','multeci'] },
+  { keys:['felsefi','dusunce','dusundur','varolus','absurt'], label:'felsefi', terms:['felsefe','varolusculuk','absurt','ahlak','akil','sorgulama','ozgurluk'] },
+  { keys:['cocukluk','nostalji','nostaljik','anilar'], label:'nostaljik', terms:['cocukluk','nostalji','anilar','hatira','ani'] },
+  { keys:['macera','heyecan','heyecanli','surukleyici','akici'], label:'macera', terms:['macera','heyecan','yolculuk','seyahat','gerilim','aksiyon'] },
+  { keys:['gizem','dedektif','cinayet','polisiye','suc'], label:'gizemli', terms:['polisiye','cinayet','dedektif','gizem','gerilim','suc'] },
+  { keys:['siyasi','devrim','isyan','direnis','toplumsal'], label:'siyasi', terms:['siyaset','devrim','isyan','direnis','toplumsal','sosyalizm','fasizm','ozgurluk'] },
+  { keys:['yalniz','yalnizlik','yabancilas'], label:'yalnızlık', terms:['yalnizlik','yabancilasma','tecrit','izolasyon','yalniz'] },
+  { keys:['aile','anne','baba','kardes','nesil'], label:'aile', terms:['aile','anne','baba','kardes','nesiller'] },
+  { keys:['sehir','gurbet','gocmen'], label:'şehir / göç', terms:['istanbul','sehir','gocmenlik','gurbet','kent'] },
+];
+function smartSearch(q, runFilter){
+  const words = normalize(q).split(/\s+/).filter(Boolean);
+  let maxPages=null, minPages=null, maxPrice=null, fresh=false;
+  const notes=[]; const terms=new Set(); const free=[];
+  words.forEach(w=>{
+    if (SM_STOP.has(w)) return;
+    if (['kisa','ince','minik'].includes(w)) { maxPages=220; notes.push('kısa (≤220 sayfa)'); return; }
+    if (['uzun','kalin','hacimli'].includes(w)) { minPages=400; notes.push('uzun (≥400 sayfa)'); return; }
+    if (['ucuz','uygun','ekonomik'].includes(w)) { maxPrice=100; notes.push('₺100 altı'); return; }
+    if (['yeni','taze'].includes(w)) { fresh=true; notes.push('yeni gelen'); return; }
+    const mood = SM_MOODS.find(m=>m.keys.some(k=>k.length<=4 ? w===k : w.startsWith(k)));
+    if (mood) { mood.terms.forEach(t=>terms.add(t)); if(!notes.includes(mood.label)) notes.push(mood.label); return; }
+    if (w.length>=3) free.push(w);
+  });
+  if (!notes.length) return null;
+  const scoreOf = b=>{
+    if (!terms.size) return 1;
+    const tk=bookTokens(b); let s=0;
+    terms.forEach(t=>{ if (tk.some(x=>x.startsWith(t))) s++; });
+    return s;
+  };
+  const results = runFilter(b=>{
+    if (maxPages!==null && !(parseInt(b.pages)>0 && parseInt(b.pages)<=maxPages)) return false;
+    if (minPages!==null && !(parseInt(b.pages)>=minPages)) return false;
+    if (maxPrice!==null && !(b.price && b.price<=maxPrice)) return false;
+    if (fresh && !isNewBook(b)) return false;
+    if (scoreOf(b)<1) return false;
+    if (free.length) { const tk=bookTokens(b); if (!free.every(w=>wordTypoMatch(tk,w))) return false; }
+    return true;
+  });
+  if (terms.size) results.sort((a,b)=>scoreOf(b)-scoreOf(a));
+  return { results, note:'Anladığım: ' + notes.join(' · ') + (free.length?' · “'+free.join(' ')+'”':'') };
+}
+
+/* ---------- Bulunamayan aramalar ---------- */
+const _missSent = new Set();
+function logMissRemote(q){
+  try {
+    q=(q||'').trim();
+    if (q.length<3 || q.length>60 || _adminUnlocked) return;
+    const k=normalize(q); if (_missSent.has(k)) return; _missSent.add(k);
+    api('audit_log',{method:'POST',prefer:'return=minimal',body:JSON.stringify({ts:new Date().toISOString(),action:'search_miss',detail:{q},user_name:'misafir'})}).catch(()=>{});
+  } catch(e){}
+}
+function requestFromNora(q){
+  const msg = `Merhaba, Nora'da "${q}" kitabını arıyorum. Gelme ihtimali var mı?`;
+  try { logMissRemote(q); } catch(e){}
+  window.open(`https://wa.me/${NORA_WA}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function noraRequestHtml(q){
+  return `<div style="text-align:center;margin:8px 0 28px;"><button class="nv-btn" onclick="requestFromNora(decodeURIComponent('${encodeURIComponent(q)}'))">💬 Nora'dan İste</button><div style="font-family:'Courier Prime',monospace;font-size:.62rem;color:var(--ink-faint);margin-top:6px;">WhatsApp'tan "bu kitap gelir mi?" diye sor.</div></div>`;
+}
+async function showMissedSearches(){
+  nvOverlay('missOv','<div class="nv-box"><button class="nv-x" onclick="nvClose(\'missOv\')">✕</button><h2>🔎 Bulunamayan Aramalar</h2><p class="nv-hint" id="missInfo">Yükleniyor…</p><div id="missList"></div></div>');
+  let remote=[], ok=false;
+  try { const r=await api('audit_log?action=eq.search_miss&order=id.desc&limit=1000&select=detail,ts'); if (r.ok){ remote=await r.json(); ok=true; } } catch(e){}
+  const counts={};
+  remote.forEach(x=>{ const q=x.detail&&x.detail.q; if(!q) return; const k=normalize(q); (counts[k]=counts[k]||{q,n:0}).n++; });
+  const local=JSON.parse(localStorage.getItem('nora_missed_searches')||'{}');
+  Object.entries(local).forEach(([q,n])=>{ const k=normalize(q); if(!counts[k]) counts[k]={q,n}; });
+  const arr=Object.values(counts).sort((a,b)=>b.n-a.n).slice(0,200);
+  document.getElementById('missInfo').textContent = (ok?'Tüm ziyaretçilerden':'Sadece bu cihazdan (audit_log tablosuna ulaşılamadı)')+' · '+arr.length+' farklı arama';
+  document.getElementById('missList').innerHTML = arr.length ? arr.map(x=>`<div class="nv-item"><div class="nv-t"><b>${nvEsc(x.q)}</b></div><span>${x.n}×</span><button class="nv-btn" onclick="addMissedToTemin(decodeURIComponent('${encodeURIComponent(x.q)}'))">📋 Temin</button></div>`).join('') : '<div class="nv-hint">Henüz kayıt yok.</div>';
+}
+
+/* ---------- Ortak mini modal yardımcıları ---------- */
+function nvOverlay(id, html){
+  let d=document.getElementById(id);
+  if (!d){ d=document.createElement('div'); d.id=id; d.className='nv-ov'; d.addEventListener('mousedown',e=>{ if(e.target===d && id!=='serialOv') nvClose(id); }); document.body.appendChild(d); }
+  d.innerHTML=html; d.classList.add('open'); return d;
+}
+function nvClose(id){ const d=document.getElementById(id); if(d) d.classList.remove('open'); }
+
+/* ---------- Çocuk Köşesi — admin araçları ---------- */
+function kidsGuessAge(b){
+  const ex=childAgeOf(b); if (ex) return ex;
+  const g=normalize((b.genre||'')+' '+(b.tags||''));
+  if (/genclik|genc yetiskin/.test(g)) return '11+';
+  if (parseInt(b.pages)>0 && parseInt(b.pages)<=40) return '4-6';
+  return '7-10';
+}
+function scanKidsCandidates(){
+  const out=[];
+  books.forEach(b=>{
+    if (!nvLive(b) || isChildBook(b)) return;
+    const g=normalize(b.genre||''), t=normalize(b.tags||''), ti=normalize(b.title||''), pub=normalize(b.publisher||'');
+    let s=0;
+    if (/\bmasal\b/.test(g) || /\bmasal/.test(t)) s+=2;
+    if (/genclik/.test(g) || /genc yetiskin/.test(t)) s+=2;
+    if (/cocuk|kids|kidz/.test(pub)) s+=3;
+    if (/\bmasal/.test(ti)) s+=1;
+    if (/\bcocuk\b/.test(ti)) s+=1;
+    if (/kucuk prens|pinokyo|alice|harikalar diyari|heidi|pollyanna|robinson crusoe/.test(ti)) s+=3;
+    if (/resimli|fabl|peri masal|cocuk klasigi/.test(t)) s+=2;
+    if (s>=2) out.push({b,s});
+  });
+  return out.sort((a,b)=>b.s-a.s).slice(0,300);
+}
+function kmRows(list, checkedMin){
+  return list.map(({b,s},i)=>`<div class="nv-item"><input type="checkbox" class="km-ck" data-id="${b.id}" ${s>=checkedMin?'checked':''}>
+    <div class="nv-t"><b>${nvEsc(b.title)}</b><span class="nv-sub">${nvEsc(b.author||'')} · ${nvEsc(b.publisher||'')} ${b.shelf?'· Raf '+nvEsc(b.shelf):''}</span></div>
+    <select class="km-age" data-id="${b.id}" style="width:auto">${KIDS_AGES.map(a=>`<option value="${a.k}" ${kidsGuessAge(b)===a.k?'selected':''}>${a.l}</option>`).join('')}</select></div>`).join('');
+}
+function openKidsModal(list, title, hint, withRemove){
+  nvOverlay('kmOv',`<div class="nv-box"><button class="nv-x" onclick="nvClose('kmOv')">✕</button><h2>${title}</h2><p class="nv-hint">${hint}</p>
+    <div style="margin-bottom:6px"><button class="nv-btn" onclick="kmAll(true)">Tümünü seç</button> <button class="nv-btn" onclick="kmAll(false)">Hiçbirini</button></div>
+    <div id="kmList">${list.length?kmRows(list, 0):'<div class="nv-hint">Aday bulunamadı.</div>'}</div>
+    <div class="nv-foot"><span class="grow" id="kmMsg"></span>${withRemove?'<button class="nv-btn" onclick="kmApply(false)">Çocuk Köşesi\'nden çıkar</button>':''}<button class="nv-btn primary" onclick="kmApply(true)">✓ Çocuk Köşesi'ne ekle</button></div></div>`);
+}
+function kmAll(v){ document.querySelectorAll('#kmList .km-ck').forEach(c=>c.checked=v); }
+function openKidsCandidates(){
+  const c=scanKidsCandidates();
+  if (!c.length){ showToast('Yeni çocuk kitabı adayı bulunamadı','#9c7a3c'); return; }
+  const rows=c.map(x=>({b:x.b,s:x.s>=3?3:0}));
+  openKidsModal(rows,'🧸 Çocuk Köşesi Adayları',`${c.length} aday bulundu (tür, etiket, yayınevi ve başlığa göre). İşaretlileri yaş grubuyla birlikte ekler; işaretsizleri elle seçebilirsin. Hiçbir şey kendiliğinden eklenmez.`,false);
+}
+function kidsMarkSelected(){
+  const ids=[...selectedIds]; if(!ids.length){ showToast('Önce kitap seç','#c84040'); return; }
+  const rows=ids.map(id=>books.find(b=>b.id===id)).filter(Boolean).map(b=>({b,s:99}));
+  openKidsModal(rows,'🧸 Seçili Kitaplar',`${rows.length} kitap için yaş grubunu seç, sonra ekle ya da çıkar.`,true);
+}
+async function kmApply(add){
+  const items=[...document.querySelectorAll('#kmList .km-ck')].filter(c=>c.checked).map(c=>({id:parseInt(c.dataset.id), age:document.querySelector(`#kmList .km-age[data-id="${c.dataset.id}"]`).value}));
+  if(!items.length){ showToast('Hiçbir kitap seçili değil','#c84040'); return; }
+  const msg=document.getElementById('kmMsg'); let done=0, fail=0;
+  for (let i=0;i<items.length;i+=6){
+    await Promise.all(items.slice(i,i+6).map(async it=>{
+      const b=books.find(x=>x.id===it.id); if(!b){fail++;return;}
+      let genre=(b.genre||'').split(',').map(x=>x.trim()).filter(Boolean);
+      let tags=nvTags(b).filter(t=>!/^yas\s*:/.test(normalize(t)));
+      if (add){
+        if(!genre.some(g=>CHILD_GENRES.has(normalize(g)))) genre.push('Çocuk');
+        tags.push('yaş:'+it.age);
+      } else {
+        genre=genre.filter(g=>!CHILD_GENRES.has(normalize(g)));
+        tags=tags.filter(t=>!CHILD_TAGS.has(normalize(t)));
+      }
+      const body={genre:genre.join(', '),tags:tags.join(', ')};
+      try{ const r=await api('books?id=eq.'+it.id,{method:'PATCH',prefer:'return=minimal',body:JSON.stringify(body)}); if(r.ok){ b.genre=body.genre; b.tags=body.tags; done++; } else fail++; }catch(e){ fail++; }
+    }));
+    if (msg) msg.textContent = (add?'Ekleniyor… ':'Çıkarılıyor… ')+Math.min(i+6,items.length)+'/'+items.length;
+  }
+  nvClose('kmOv');
+  showToast((add?'🧸 '+done+' kitap Çocuk Köşesi\'ne eklendi':'↩ '+done+' kitap çıkarıldı')+(fail?' · '+fail+' hata':''), fail?'#c87020':'#2a7a2a');
+  try{ auditLog('cocuk_koşesi',{add,done,fail}); }catch(e){}
+  try{ renderAdminTable(); }catch(e){} try{ updateKidsCard(); }catch(e){} try{ buildFilters(); }catch(e){}
+}
+
+/* Tekli kitap formunda yaş grubu + etiket öner */
+function syncKidsAgeSelect(){
+  const sel=document.getElementById('fKidsAge'); if(!sel) return;
+  const tags=nvTags({tags:nvV('fTags')});
+  let a=''; tags.forEach(t=>{ const m=normalize(t).match(/^yas\s*:\s*(0-3|4-6|7-10|11\+?)$/); if(m) a=m[1]==='11'?'11+':m[1]; });
+  sel.value=a;
+}
+function onKidsAgeChange(){
+  const sel=document.getElementById('fKidsAge'); const f=document.getElementById('fTags'); if(!sel||!f) return;
+  let tags=nvTags({tags:f.value}).filter(t=>!/^yas\s*:/.test(normalize(t)));
+  if (sel.value){
+    tags.push('yaş:'+sel.value);
+    const g=document.getElementById('fGenre');
+    if (g && !(g.value||'').split(',').some(x=>CHILD_GENRES.has(normalize(x.trim())))) {
+      const p=document.getElementById('fGenrePicker');
+      if (p && typeof addGenreFromPicker==='function'){ p.value='Çocuk'; addGenreFromPicker(); }
+      else g.value=(g.value?g.value+', ':'')+'Çocuk';
+    }
+  }
+  f.value=tags.join(', ');
+}
+function suggestTagsIntoForm(){
+  const f=document.getElementById('fTags'); if(!f) return;
+  const authors=[...document.querySelectorAll('#authorFields .author-field')].map(i=>i.value.trim()).filter(Boolean).join(', ');
+  const sug=suggestTagsForBook({title:nvV('fTitle'),author:authors,genre:nvV('fGenre'),description:nvV('fDescription')});
+  const cur=nvTags({tags:f.value}); const have=new Set(cur.map(t=>normalize(t)));
+  const add=sug.filter(t=>!have.has(normalize(t)));
+  if(!add.length){ showToast('Eklenecek yeni etiket önerisi yok','#9c7a3c'); return; }
+  f.value=cur.concat(add).join(', ');
+  showToast('🏷 '+add.length+' etiket eklendi: '+add.join(', '),'#2a7a2a');
+}
+function injectFormExtras(){
+  const f=document.getElementById('fTags'); if(!f || document.getElementById('fKidsAge')) return;
+  const row=document.createElement('div');
+  row.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-family:'Courier Prime',monospace;font-size:.68rem;color:var(--ink-faint);";
+  row.innerHTML=`<button type="button" class="nv-btn" style="padding:4px 10px;font-size:.66rem" onclick="suggestTagsIntoForm()">🏷 Etiket öner</button>
+    <span>🧸 Yaş grubu:</span><select id="fKidsAge" onchange="onKidsAgeChange()" style="width:auto;padding:4px 6px;font-family:'Courier Prime',monospace;font-size:.7rem;border:1px solid var(--ink);background:var(--paper);color:var(--ink)"><option value="">— çocuk kitabı değil —</option>${KIDS_AGES.map(a=>`<option value="${a.k}">${a.l}</option>`).join('')}</select>`;
+  f.parentNode.insertBefore(row, f.nextSibling);
+}
+
+/* =====================================================================
+   SERİ EKLEME — yazar/yayınevi/raf bir kez, her kitapta başlık + adet
+   ===================================================================== */
+const SER_KEY='nora_serial_header';
+let _ser = { items:[], lastIds:[], lastAt:0, busy:false, pendingIsbn:'' };
+function serHeaderSave(){
+  try{ localStorage.setItem(SER_KEY, JSON.stringify({author:nvV('serAuthor'),publisher:nvV('serPublisher'),shelf:nvV('serShelf'),genre:nvV('serGenre'),tags:nvV('serTags'),status:nvV('serStatus'),price:nvV('serPrice'),kid:!!document.getElementById('serKid')?.checked,age:nvV('serAge'),auto:!!document.getElementById('serAutoTag')?.checked})); }catch(e){}
+}
+function serHeaderLoad(){
+  let h={}; try{ h=JSON.parse(localStorage.getItem(SER_KEY)||'{}'); }catch(e){}
+  const set=(id,v)=>{ const e=document.getElementById(id); if(e && v!=null) e.value=v; };
+  set('serAuthor',h.author||''); set('serPublisher',h.publisher||''); set('serShelf',h.shelf||''); set('serGenre',h.genre||''); set('serTags',h.tags||''); set('serStatus',h.status||'yerlesik'); set('serPrice',h.price||''); set('serAge',h.age||'7-10');
+  const k=document.getElementById('serKid'); if(k) k.checked=!!h.kid;
+  const a=document.getElementById('serAutoTag'); if(a) a.checked=(h.auto!==false);
+  serKidToggle();
+}
+function serKidToggle(){ const s=document.getElementById('serAge'); if(s) s.style.display=document.getElementById('serKid').checked?'':'none'; }
+function openSerialAdd(){
+  const uniq=(arr)=>[...new Set(arr.map(x=>(x||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  const authors=uniq(books.flatMap(b=>(b.author||'').split(','))), pubs=uniq(books.map(b=>b.publisher)), shelves=uniq(books.map(b=>b.shelf)), genres=uniq(books.flatMap(b=>(b.genre||'').split(',')));
+  const dl=(id,arr)=>`<datalist id="${id}">${arr.slice(0,3000).map(x=>`<option value="${nvEsc(x)}">`).join('')}</datalist>`;
+  nvOverlay('serialOv',`<div class="nv-box">
+    <button class="nv-x" onclick="closeSerial()">✕</button>
+    <h2>⚡ Seri Ekle</h2>
+    <p class="nv-hint">Yazar, yayınevi ve rafı bir kez gir. Aşağıda yalnızca kitap adı ve adet yaz; Enter ile hızlıca ekle. Barkod okutarak da ekleyebilirsin.</p>
+    <div class="nv-grid">
+      <label>Yazar<input id="serAuthor" list="serAuthors" placeholder="boş bırakılabilir" autocomplete="off" onchange="serRender()"></label>
+      <label>Yayınevi<input id="serPublisher" list="serPublishers" autocomplete="off"></label>
+      <label>Raf *<input id="serShelf" list="serShelves" placeholder="örn: A-3" autocomplete="off"></label>
+      <label>Tür<input id="serGenre" list="serGenres" placeholder="Roman, Yerli" autocomplete="off" onchange="serRender()"></label>
+      <label>Etiketler<input id="serTags" placeholder="isteğe bağlı" autocomplete="off"></label>
+      <label>Durum<select id="serStatus"><option value="yerlesik">Yerleşik</option><option value="satista">Satışta</option></select></label>
+      <label>Fiyat (₺)<input id="serPrice" type="number" min="0" placeholder="boş = fiyatsız"></label>
+    </div>
+    <div class="nv-row">
+      <label><input type="checkbox" id="serKid" onchange="serKidToggle();serRender()"> 🧸 Çocuk kitabı</label>
+      <select id="serAge">${KIDS_AGES.map(a=>`<option value="${a.k}">${a.l}</option>`).join('')}</select>
+      <label><input type="checkbox" id="serAutoTag" checked onchange="serRender()"> 🏷 Etiketleri otomatik öner</label>
+    </div>
+    ${dl('serAuthors',authors)}${dl('serPublishers',pubs)}${dl('serShelves',shelves)}${dl('serGenres',genres)}
+    <div class="nv-add">
+      <input id="serTitle" placeholder="Kitap adı — Enter ile ekle" autocomplete="off" onkeydown="serKey(event)">
+      <input id="serQty" type="number" min="1" value="1" title="Adet" onkeydown="serKey(event)">
+      <button class="nv-btn" onclick="serAdd()">+ Ekle</button>
+      <button class="nv-btn" onclick="serScan()" title="Barkod okut">📷</button>
+    </div>
+    <label class="nv-small"><input type="checkbox" id="serCont"> Sürekli tara — her okutuşta ekle, aynı ISBN'i tekrar okutursan adet artar</label>
+    <div id="serList"></div>
+    <div class="nv-foot">
+      <span class="grow" id="serSum"></span>
+      <button class="nv-btn" id="serUndoBtn" style="display:none" onclick="serUndo()">↶ Son seriyi geri al</button>
+      <button class="nv-btn" onclick="serReset()">Yeni seri</button>
+      <button class="nv-btn primary" id="serSaveBtn" onclick="serSave()">✓ Kaydet</button>
+    </div></div>`);
+  serHeaderLoad(); serRender();
+  setTimeout(()=>{ const t=document.getElementById(nvV('serShelf')?'serTitle':'serShelf'); if(t) t.focus(); },60);
+}
+function closeSerial(){
+  serHeaderSave(); window.__serialScan=null;
+  const d=document.getElementById('serialOv'); if(d) d.classList.remove('open');
+}
+function serKey(e){ if(e.key==='Enter'){ e.preventDefault(); serAdd(); } }
+function serNormTitle(t){ return (t===t.toLowerCase() && typeof toTurkishTitleCase==='function') ? toTurkishTitleCase(t) : t; }
+function serDup(it){
+  const au=normalize(nvV('serAuthor')||it.author||''), nt=normalize(it.title);
+  return books.filter(b=>normalize(b.title||'')===nt && (!au || !b.author || normalize(b.author)===au));
+}
+function serTagsFor(it){
+  const base=nvTags({tags:nvV('serTags')});
+  let genre=nvV('serGenre');
+  const kid=document.getElementById('serKid')?.checked;
+  if (kid && !genre.split(',').some(g=>CHILD_GENRES.has(normalize(g.trim())))) genre=(genre?genre+', ':'')+'Çocuk';
+  let tags=base.slice();
+  if (document.getElementById('serAutoTag')?.checked) {
+    try{ tags=tags.concat(suggestTagsForBook({title:it.title,author:nvV('serAuthor')||it.author||'',genre})); }catch(e){}
+  }
+  if (kid) tags.push('yaş:'+nvV('serAge'));
+  const seen=new Set(); const out=[];
+  tags.forEach(t=>{ const k=normalize(t); if(t && !seen.has(k)){ seen.add(k); out.push(t); } });
+  return { genre, tags:out.join(', ') };
+}
+function serAdd(){
+  const inp=document.getElementById('serTitle'); let title=nvV('serTitle');
+  if(!title) { if(inp) inp.focus(); return; }
+  title=serNormTitle(title);
+  const qty=Math.max(1,parseInt(nvV('serQty'))||1);
+  const ex=_ser.items.find(i=>normalize(i.title)===normalize(title));
+  if (ex) ex.qty+=qty; else _ser.items.push({title,isbn:_ser.pendingIsbn||'',qty,author:''});
+  _ser.pendingIsbn='';
+  inp.value=''; document.getElementById('serQty').value='1';
+  serRender(); inp.focus();
+  const l=document.getElementById('serList'); if(l) l.scrollTop=l.scrollHeight;
+}
+function serQty(i,d){ const it=_ser.items[i]; if(!it) return; it.qty=Math.max(1,it.qty+d); serRender(); }
+function serRemove(i){ _ser.items.splice(i,1); serRender(); }
+function serRender(){
+  const list=document.getElementById('serList'); if(!list) return;
+  list.innerHTML=_ser.items.length ? _ser.items.map((it,i)=>{
+    const d=serDup(it); const t=serTagsFor(it);
+    const dupHtml=d.length?`<span class="nv-sub nv-warn">⚠ katalogta ${d.length} kopya var (${[...new Set(d.map(b=>b.shelf||'?'))].slice(0,4).join(', ')})</span>`:'';
+    const au=!nvV('serAuthor')&&it.author?`<span class="nv-sub">Yazar: ${nvEsc(it.author)}</span>`:'';
+    return `<div class="nv-item"><span style="color:var(--ink-faint);width:22px">${i+1}</span><div class="nv-t"><b>${nvEsc(it.title)}</b>${it.isbn?'<span class="nv-sub">ISBN '+nvEsc(it.isbn)+'</span>':''}${au}${dupHtml}${t.tags?'<span class="nv-sub">🏷 '+nvEsc(t.tags)+'</span>':''}</div>
+      <div class="nv-qty"><button onclick="serQty(${i},-1)">−</button><span>${it.qty}</span><button onclick="serQty(${i},1)">+</button></div><button class="nv-rm" onclick="serRemove(${i})" title="Kaldır">✕</button></div>`;
+  }).join('') : '<div class="nv-hint" style="padding:10px 0">Henüz kitap eklenmedi.</div>';
+  const n=_ser.items.reduce((a,i)=>a+i.qty,0);
+  const sum=document.getElementById('serSum'); if(sum) sum.textContent=_ser.items.length+' başlık · '+n+' kitap';
+  const u=document.getElementById('serUndoBtn'); if(u) u.style.display=(_ser.lastIds.length && Date.now()-_ser.lastAt<10*60e3)?'':'none';
+}
+function serReset(){
+  _ser.items=[]; _ser.pendingIsbn='';
+  ['serAuthor','serPublisher','serTags','serTitle'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
+  const k=document.getElementById('serKid'); if(k) k.checked=false; serKidToggle();
+  serRender(); const a=document.getElementById('serAuthor'); if(a) a.focus();
+}
+async function lookupISBNBasic(isbn){
+  try{ const r=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+isbn); const d=await r.json();
+    if(d.totalItems>0){ const i=d.items[0].volumeInfo; return {title:i.title||'',author:(i.authors||[]).join(', '),publisher:i.publisher||''}; } }catch(e){}
+  try{ const r=await fetch('https://openlibrary.org/api/books?bibkeys=ISBN:'+isbn+'&format=json&jscmd=data'); const d=await r.json(); const b=d['ISBN:'+isbn];
+    if(b) return {title:b.title||'',author:(b.authors||[]).map(a=>a.name).join(', '),publisher:(b.publishers||[])[0]?(b.publishers[0].name||''):''}; }catch(e){}
+  return null;
+}
+function serScan(){
+  window.__serialScan = async (raw)=>{
+    const isbn=String(raw||'').replace(/[^0-9Xx]/g,''); const cont=!!document.getElementById('serCont')?.checked;
+    if(!cont) window.__serialScan=null;
+    if(!isbn) return;
+    const ex=_ser.items.find(it=>it.isbn===isbn);
+    if(ex){ ex.qty++; serRender(); showToast('+1 · '+ex.title,'#2a7a2a'); }
+    else {
+      showToast('ISBN aranıyor… '+isbn,'#9c7a3c');
+      const info=await lookupISBNBasic(isbn);
+      const cat=books.find(b=>(b.isbn||'').replace(/[^0-9Xx]/g,'')===isbn);
+      let title=(info&&info.title)||(cat&&cat.title)||'';
+      if(title){
+        title=serNormTitle(title);
+        const same=_ser.items.find(i=>normalize(i.title)===normalize(title));
+        if(same){ same.qty++; if(!same.isbn) same.isbn=isbn; }
+        else _ser.items.push({title,isbn,qty:1,author:(info&&info.author)||(cat&&cat.author)||''});
+        serRender(); showToast('✓ '+title,'#2a7a2a');
+      } else {
+        _ser.pendingIsbn=isbn; const t=document.getElementById('serTitle');
+        if(t){ t.value=''; t.placeholder='ISBN '+isbn+' bulundu ama adı gelmedi — adı yaz'; t.focus(); }
+        showToast('Ad bulunamadı, elle yaz','#c87020');
+      }
+    }
+    if(cont) setTimeout(()=>{ if(window.__serialScan) _openBarcode(); },700);
+  };
+  _openBarcode();
+}
+async function serSave(){
+  if(_ser.busy) return;
+  if(nvV('serTitle')) serAdd();
+  const shelf=nvV('serShelf');
+  if(!shelf){ noraAlert('Raf numarası zorunlu.'); return; }
+  if(!_ser.items.length){ noraAlert('Listeye en az bir kitap ekle.'); return; }
+  const dups=_ser.items.filter(it=>serDup(it).length);
+  if(dups.length){
+    const ok=await noraConfirm(dups.length+' başlık katalogta zaten var:\n\n'+dups.slice(0,8).map(it=>'• '+it.title+' ('+serDup(it).length+' kopya)').join('\n')+(dups.length>8?'\n…':'')+'\n\nYine de eklensin mi?',{confirmLabel:'Evet, ekle'});
+    if(!ok) return;
+  }
+  const publisher=nvV('serPublisher'), status=nvV('serStatus')||'yerlesik', price=parseInt(nvV('serPrice'))||null;
+  const rows=[];
+  _ser.items.forEach(it=>{
+    const t=serTagsFor(it);
+    for(let k=0;k<it.qty;k++) rows.push({title:it.title,author:nvV('serAuthor')||it.author||'',publisher,shelf,isbn:it.isbn||'',genre:t.genre,tags:t.tags,description:'',cover_url:'',status,price,nora_pick:false,sold_at:null});
+  });
+  const btn=document.getElementById('serSaveBtn');
+  _ser.busy=true; if(btn){ btn.disabled=true; btn.textContent='Kaydediliyor…'; }
+  try{
+    const ids=[];
+    for(let i=0;i<rows.length;i+=100){
+      const res=await api('books',{method:'POST',prefer:'return=representation',body:JSON.stringify(rows.slice(i,i+100))});
+      if(!res.ok){ const e=await res.json().catch(()=>({})); throw new Error((e.message||e.hint||e.details||('HTTP '+res.status))+(ids.length?' (önceki '+ids.length+' kitap kaydedildi)':'')); }
+      (await res.json()).forEach(x=>ids.push(x.id));
+    }
+    const titles=_ser.items.length;
+    _ser.lastIds=ids; _ser.lastAt=Date.now(); _ser.items=[]; _ser.pendingIsbn='';
+    serHeaderSave(); serRender();
+    showToast('✓ '+ids.length+' kitap eklendi ('+titles+' başlık) · Raf '+shelf,'#2a7a2a',{duration:6000});
+    try{ auditLog('seri_ekle',{adet:ids.length,baslik:titles,raf:shelf}); }catch(e){}
+    try{ await fetchBooks(); renderAdminTable(); renderStats(); buildFilters(); updateKidsCard(); }catch(e){}
+    const t=document.getElementById('serTitle'); if(t){ t.placeholder='Kitap adı — Enter ile ekle'; t.focus(); }
+  }catch(e){
+    noraAlert('Kayıt hatası:\n'+e.message);
+  }finally{
+    _ser.busy=false; if(btn){ btn.disabled=false; btn.textContent='✓ Kaydet'; }
+  }
+}
+async function serUndo(){
+  if(!_ser.lastIds.length) return;
+  if(Date.now()-_ser.lastAt>10*60e3){ noraAlert('Geri alma süresi (10 dk) doldu. Kitapları listeden elle silebilirsin.'); serRender(); return; }
+  const ok=await noraConfirm('Son seride eklenen '+_ser.lastIds.length+' kitap silinsin mi?',{danger:true,confirmLabel:'Evet, geri al'});
+  if(!ok) return;
+  try{
+    const r=await api('books?id=in.('+_ser.lastIds.join(',')+')',{method:'DELETE',prefer:'return=minimal'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    showToast('↶ '+_ser.lastIds.length+' kitap geri alındı','#9c7a3c');
+    try{ auditLog('seri_geri_al',{adet:_ser.lastIds.length}); }catch(e){}
+    _ser.lastIds=[]; serRender();
+    try{ await fetchBooks(); renderAdminTable(); renderStats(); buildFilters(); updateKidsCard(); }catch(e){}
+  }catch(e){ noraAlert('Geri alınamadı: '+e.message); }
+}
+
+/* ---------- Başlatma ---------- */
+(function nvInit(){
+  // fetchBooks bitince çocuk kartını güncelle
+  try{
+    const _fb=fetchBooks;
+    fetchBooks=async function(){ const r=await _fb.apply(this,arguments); try{ updateKidsCard(); }catch(e){} return r; };
+  }catch(e){}
+  // Kitap formu açılınca ekstra alanları hazırla
+  try{
+    const _om=openModal;
+    openModal=function(){ const r=_om.apply(this,arguments); setTimeout(()=>{ injectFormExtras(); syncKidsAgeSelect(); },80); return r; };
+  }catch(e){}
+  // Komut paletine ekle
+  try{
+    if (typeof GLOBAL_COMMANDS!=='undefined'){
+      GLOBAL_COMMANDS.push(
+        { icon:'⚡', title:'Seri Ekle', sub:'Yazar/raf sabit, sadece başlık + adet', type:'Komut', action:()=>openSerialAdd() },
+        { icon:'🧸', title:'Çocuk Köşesi Adayları', sub:'Çocuk kitabı olabilecekleri bul, onayla', type:'Komut', action:()=>openKidsCandidates() },
+        { icon:'🔎', title:'Bulunamayan Aramalar', sub:'Müşterilerin aradığı ama bulamadığı kitaplar', type:'Komut', action:()=>showMissedSearches() }
+      );
+    }
+  }catch(e){}
+  const ready=()=>{ try{ updateKidsCard(); injectFormExtras(); }catch(e){} };
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',ready); else setTimeout(ready,0);
+})();
+
 </script>
 <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Sayfa sesi">🔊 SES</button>
 <div id="redStar" style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font-size:1.1rem;z-index:500;cursor:pointer;" onclick="triggerEasterEgg('/samizdat')" title="★">★</div>
