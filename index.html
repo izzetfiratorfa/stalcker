@@ -14140,7 +14140,12 @@ function renderMessages(msgs, bookId) {
 
 // ===== SERVICE WORKER =====
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.getRegistrations().then(async regs => {
+    if (!regs.length) return;
+    await Promise.all(regs.map(r => r.unregister()));
+    try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch(e) {}
+    if (navigator.serviceWorker.controller && !sessionStorage.getItem('sw_cleaned')) { sessionStorage.setItem('sw_cleaned', '1'); location.reload(); }
+  }).catch(() => {});
 }
 
 // ===== KOMUT PALETİ (Ctrl+K) =====
