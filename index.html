@@ -13383,7 +13383,7 @@ function showSimilarBooks() {
 async function saveBook() {
   const title = document.getElementById('fTitle').value.trim();
   const shelf = document.getElementById('fShelf').value.trim();
-  if (!title || !shelf) { alert('Kitap adı ve raf numarası zorunludur.'); return; }
+  if (!title || !shelf) { noraAlert('Kitap adı ve raf numarası zorunludur.'); return; }
 
   // Çoklu yazar — virgülle birleştir
   const authorInputs = document.querySelectorAll('#authorFields .author-field');
@@ -13401,7 +13401,7 @@ async function saveBook() {
     });
     if (dupes.length > 0) {
       const names = dupes.map(b => `"${b.title}" — Raf ${b.shelf||'?'}`).join('\n');
-      const go = confirm(`⚠ Benzer kitap zaten katalogda var:\n\n${names}\n\nYine de eklemek istiyor musun?`);
+      const go = await noraConfirm(`⚠ Benzer kitap zaten katalogda var:\n\n${names}\n\nYine de eklemek istiyor musun?`, {confirmLabel:'Evet, ekle'});
       if (!go) return;
     }
   }
@@ -13410,7 +13410,7 @@ async function saveBook() {
   if (!editingId) {
     const qWarnings = dataQualityWarning({ title, author, genre: document.getElementById('fGenre').value.trim(), publisher: document.getElementById('fPublisher').value.trim(), year: parseInt(document.getElementById('fYear').value) || null, isbn: document.getElementById('fIsbn').value.trim() });
     if (qWarnings.length > 0) {
-      const go = confirm('⚠ Veri kalitesi uyarıları:\n\n• ' + qWarnings.join('\n• ') + '\n\nYine de kaydetmek istiyor musun?');
+      const go = await noraConfirm('⚠ Veri kalitesi uyarıları:\n\n• ' + qWarnings.join('\n• ') + '\n\nYine de kaydetmek istiyor musun?', {confirmLabel:'Yine de kaydet'});
       if (!go) return;
     }
   }
@@ -13486,7 +13486,7 @@ async function saveBook() {
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       const msg = err.message || err.hint || err.details || JSON.stringify(err);
-      alert('Kayıt hatası (' + res.status + '):\n' + msg);
+      noraAlert('Kayıt hatası (' + res.status + '):\n' + msg);
       setSaveButtonLoading(false);
       return;
     }
@@ -13494,7 +13494,7 @@ async function saveBook() {
     if (!editingId) await checkTeminOnBookAdd(title);
     setSaveButtonLoading(false);
     closeModal(); await fetchBooks(); renderAdminTable(); renderStats(); buildFilters();
-  } catch(e) { setSaveButtonLoading(false); if (!editingId && queueBookOffline(data, e)) return; alert('Bağlantı hatası: ' + e.message); }
+  } catch(e) { setSaveButtonLoading(false); if (!editingId && queueBookOffline(data, e)) return; noraAlert('Bağlantı hatası: ' + e.message); }
 }
 
 // Kayıt sırasında butonu "Kaydediliyor..." yap ve pasifleştir — çift tıklamayı da önler
@@ -13517,8 +13517,8 @@ function setSaveButtonLoading(isLoading) {
 
 async function bulkDuplicate() {
   if (!selectedIds.size) { showToast('Önce kitap seç', '#c84040'); return; }
-  if (!confirm(selectedIds.size + ' kitap çoğaltılsın mı?')) return;
-  let done = 0;
+  if (!(await noraConfirm(selectedIds.size + ' kitap çoğaltılsın mı?', {confirmLabel:'Çoğalt'}))) return;
+  let done = 0, lastErr = '';
   for (const id of Array.from(selectedIds)) {
     const b = books.find(x => x.id === id);
     if (!b) continue;
@@ -13526,10 +13526,11 @@ async function bulkDuplicate() {
     delete copy.id; delete copy.created_at;
     copy.sold_at = null;
     if (copy.status === 'satildi') copy.status = 'yerlesik';
-    const res = await api('books', { method:'POST', prefer:'return=minimal', body: JSON.stringify(copy) });
-    if (res.ok) done++;
+    const res = await postBookRobust(copy, 'return=minimal');
+    if (res.ok) done++; else lastErr = res.err || ('HTTP ' + res.status);
   }
-  showToast('⧉ ' + done + ' kitap çoğaltıldı', '#2a7a2a');
+  if (lastErr && !done) noraAlert('Çoğaltma başarısız:\n' + lastErr);
+  showToast('⧉ ' + done + ' kitap çoğaltıldı', done ? '#2a7a2a' : '#c84040');
   clearSelection(); await fetchBooks(); renderAdminTable(); renderStats();
 }
 
@@ -22420,8 +22421,9 @@ async function duplicateBook(id) {
   const b=books.find(x=>x.id===id); if(!b) return;
   const {id:_,created_at,updated_at,sold_at,...rest}=b;
   rest.status='yerlesik';
-  const res=await api('books',{method:'POST',prefer:'return=representation',body:JSON.stringify(rest)});
-  if(res.ok){const [nb]=await res.json();books.unshift(nb);renderAdminTable();showToast(`✓ "${b.title}" kopyalandı`,'#2a7a2a');}
+  const res=await postBookRobust(rest,'return=representation');
+  if(res.ok){const [nb]=await res.json();books.unshift(nb);_copyIdx=null;renderAdminTable();renderStats();showToast(`✓ "${b.title}" kopyalandı`,'#2a7a2a');}
+  else noraAlert('Kopyalama başarısız:\n'+(res.err||('HTTP '+res.status)));
 }
 
 async function editAdminNote(id) {
@@ -25291,6 +25293,22 @@ renderBookCard = function(b){
   window.addEventListener('online',()=>{ flushAddQueue(); });
   setTimeout(()=>{ if(navigator.onLine) flushAddQueue(); },4000);
 })();
+
+/* ---------- Sağlam POST: bilinmeyen sütunu atıp yeniden dener, hatayı döndürür ---------- */
+async function postBookRobust(row, prefer){
+  row = {...row}; let last=null;
+  for (let i=0;i<8;i++){
+    const res = await api('books',{method:'POST',prefer,body:JSON.stringify(row)});
+    if (res.ok) return res;
+    const e = await res.clone().json().catch(()=>({}));
+    const msg = e.message||e.hint||e.details||('HTTP '+res.status);
+    const m = /'([a-z_0-9]+)' column|column "?([a-z_0-9]+)"? (?:of relation|does not exist)/i.exec(msg);
+    const col = m && (m[1]||m[2]);
+    if (col && col in row){ delete row[col]; last=msg; continue; }
+    res.err = msg; return res;
+  }
+  return {ok:false,status:0,err:last||'bilinmeyen hata'};
+}
 
 </script>
 <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Sayfa sesi">🔊 SES</button>
