@@ -1838,9 +1838,70 @@ body.lite header button[onclick*="openProfileModal"], body.lite #heroQuote, body
 body.lite #miniNowPlaying { display:none !important; }
 body.lite .mob-more-item:not([onclick*="showAdminLogin"]) { display:none !important; }
 
+/* ===== ANA SAYFA (lite): varsayılan sadece arama ===== */
+body.lite:not(.ho-tagline) .hero-tagline,
+body.lite:not(.ho-ozelGun) #ozelGunlerBanner, body.lite:not(.ho-ozelGun) #birthdayBanner,
+body.lite:not(.ho-gununKitabi) #dailyBookWrap, body.lite:not(.ho-alinti) #heroQuote, body.lite:not(.ho-calan) #miniNowPlaying,
+body.lite:not(.ho-sonArama) #recentSearchesRow, body.lite:not(.ho-hizliFiltre) #quickChips,
+body.lite:not(.ho-cocuk) #kidsCornerCard,
+body.lite:not(.ho-gelismis) .adv-filter-row, body.lite:not(.ho-gelismis) #advFilterPanel,
+body.lite:not(.ho-gelismis) #activeFilterChips, body.lite:not(.ho-gelismis) #negativeFilterBar,
+body.lite:not(.ho-etiket) #popularTagsRow, body.lite:not(.ho-etiket) #tagCloudWrap,
+body.lite:not(.ho-gorunum) #viewNormal, body.lite:not(.ho-gorunum) #viewCompact, body.lite:not(.ho-gorunum) #viewGrid, body.lite:not(.ho-gorunum) #viewList,
+body.lite #discoveryLinksRow, body.lite #curatedBanner, body.lite #detailPrevBtn, body.lite #detailNextBtn { display:none !important; }
+body.lite .search-row { max-width:640px; margin:0 auto; }
+body.lite .search-row input#searchInput { font-size:1.1rem; padding:16px 20px; }
+body.lite .detail-overlay { z-index:9000; }
+body.lite .customer-hero { padding-top:clamp(40px,12vh,120px); }
+body.lite #resultsSection { max-width:760px; margin:18px auto 0; padding:0 16px 60px; }
+
+/* sonuç satırı */
+.lite-row { display:flex; align-items:center; gap:14px; padding:14px 16px; margin-bottom:10px; background:var(--paper); border:1.5px solid var(--border-dark); cursor:pointer; transition:transform .08s, box-shadow .08s; }
+.lite-row:hover, .lite-row:focus { outline:none; transform:translateX(3px); box-shadow:-5px 0 0 #ffd24a; }
+.lr-main { flex:1; min-width:0; }
+.lr-title { font-family:'Playfair Display',serif; font-weight:700; font-size:1.08rem; line-height:1.3; color:var(--ink); display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; }
+.lr-author { font-family:'Courier Prime',monospace; font-size:.78rem; color:var(--ink-faint); margin-top:3px; }
+.lr-chip { font-family:'Courier Prime',monospace; font-size:.62rem; font-weight:400; letter-spacing:.5px; padding:2px 7px; border:1px solid currentColor; white-space:nowrap; }
+.lr-sale { color:#2a5a8a; } .lr-hold { color:#a8741a; } .lr-out { color:#8a3b12; } .lr-copies { color:var(--zone-sepia); }
+.lr-shelf { flex-shrink:0; min-width:78px; text-align:center; background:#111; border:2px solid #ffd24a; border-radius:10px; padding:6px 12px 8px; box-shadow:3px 3px 0 #ffd24a; }
+.lr-shelf-l { display:block; font-family:'Courier Prime',monospace; font-size:.58rem; letter-spacing:3px; color:#ffd24a; opacity:.85; }
+.lr-shelf-v { display:block; font-family:'Courier Prime',monospace; font-weight:700; font-size:1.7rem; line-height:1.1; color:#ffd24a; letter-spacing:1px; }
+.lr-noshelf { background:transparent; border-color:var(--border-dark); box-shadow:none; }
+.lr-noshelf .lr-shelf-l, .lr-noshelf .lr-shelf-v { color:var(--ink-faint); }
+@media (max-width:520px){ .lr-shelf{min-width:64px;padding:5px 9px 6px} .lr-shelf-v{font-size:1.4rem} .lr-title{font-size:1rem} }
+
+/* künye kartı */
+body.lite .detail-sheet { background:#0b0b0b; color:#f2f2f2; border-top:3px solid #ffd24a; max-width:640px; max-height:none; overflow:visible; padding:16px 18px 20px; border-radius:14px 14px 0 0; }
+@media (min-width:700px){ body.lite .detail-overlay { align-items:center; } body.lite .detail-sheet { border-radius:14px; border:2px solid #333; } }
+body.lite .detail-close { color:#ddd; border-color:#555; background:#161616; float:none; display:block; margin:0 0 10px auto; }
+.kunye { font-family:'Inter',system-ui,'Segoe UI',sans-serif; }
+.kn-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+.kn-hl { font-weight:700; font-size:.82rem; letter-spacing:.4px; color:#e8e8e8; }
+.kn-pill { font-weight:700; font-size:.78rem; padding:4px 12px; border-radius:999px; white-space:nowrap; }
+.kn-ok { background:#042d12; color:#2fd35f; } .kn-sale { background:#0c2a4a; color:#5aa9f0; } .kn-hold { background:#3a2a05; color:#f0b84a; } .kn-out { background:#3a1608; color:#f08a5a; }
+.kn-body { display:flex; gap:16px; align-items:flex-start; }
+.kn-cover { flex:0 0 120px; height:172px; background:#222; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.kn-cover img { width:100%; height:100%; object-fit:cover; }
+.kn-nocover { font-size:2rem; color:#777; }
+.kn-info { flex:1; min-width:0; }
+.kn-title { font-size:1.9rem; font-weight:800; line-height:1.15; color:#fff; word-break:break-word; }
+.kn-author { font-size:1.05rem; color:#cfcfcf; margin:6px 0 8px; }
+.kn-line { font-size:.88rem; color:#bdbdbd; line-height:1.55; }
+.kn-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.kn-tag { background:#222; color:#f0f0f0; font-weight:700; font-size:.78rem; padding:5px 11px; border-radius:999px; }
+.kn-shelf { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:18px; padding:12px 16px; background:#ffd24a; color:#111; border-radius:12px; }
+.kn-shelf-l { font-family:'Courier Prime',monospace; font-weight:700; font-size:1rem; letter-spacing:6px; }
+.kn-shelf-v { font-family:'Courier Prime',monospace; font-weight:700; font-size:3rem; line-height:1; letter-spacing:2px; }
+.kn-noshelf { background:#2a2a2a; color:#aaa; } .kn-noshelf .kn-shelf-v { font-size:1.2rem; }
+.kn-copies { margin-top:10px; font-size:.8rem; color:#ffd24a; text-align:center; }
+.kn-actions { display:flex; gap:6px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+@media (max-width:480px){ .kn-cover{flex-basis:92px;height:132px} .kn-title{font-size:1.5rem} .kn-shelf-v{font-size:2.5rem} }
+body.lite #welcomeOverlay { display:none !important; }
+body.lite #bootScreen { display:none !important; }
+
 </style>
 </head>
-<body>
+<body class="lite">
 <div id="offlineBanner">⚠ İnternet bağlantısı yok — önbellek gösteriliyor</div>
 <script>
 window.addEventListener('online', () => { document.getElementById('offlineBanner').style.display='none'; });
@@ -25356,6 +25417,7 @@ if (LITE_MODE) {
     _afBase.apply(this, arguments);
   };
   isViewBlocked = function(v){ return !LITE_VIEWS.has(v); };
+  var _origLiteFns = { checkBirthdays, loadDailyBook, loadNowPlaying, showHeroQuote };
   const _noop = async function(){};
   checkBirthdays = _noop; loadDailyBook = _noop; loadNowPlaying = _noop; loadIkramList = _noop; showHeroQuote = _noop;
   // Başlığa Menü düğmesi
@@ -25418,6 +25480,200 @@ fetchBooks = async function(){
   }
 };
 async function retryCatalog(){ catBanner('↻ Yeniden deneniyor…'); await fetchBooks(); try { buildFilters(); doSearch(); renderAdminTable(); } catch(e) {} }
+
+/* =====================================================================
+   ANA SAYFA — Google mantığı: tek arama kutusu, satır satır sonuç,
+   büyük raf rozeti, tek kartlık künye. Müşteriye görünen her şey
+   Yönetim → Özellikler panelinden açılıp kapanır.
+   ===================================================================== */
+const HOME_OPTS = [
+  { k:'tagline',  icon:'✎', label:'Slogan',            desc:'"kitapların izini sür" yazısı' },
+  { k:'ozelGun',  icon:'📅', label:'Özel gün / doğum günü bandı', desc:'Edebiyat anma günleri, yazar doğum-ölüm günleri' },
+  { k:'gununKitabi', icon:'✦', label:'Günün kitabı',   desc:'Ana sayfada günlük öneri kartı' },
+  { k:'alinti',   icon:'❝', label:'Günün alıntısı',     desc:'Alıntı kutusu' },
+  { k:'calan',    icon:'♪', label:'Şu an çalan müzik',  desc:'NoRa.dio mini çubuğu' },
+  { k:'sonArama', icon:'🕘', label:'Son aramalar',      desc:'Müşterinin son aramaları' },
+  { k:'hizliFiltre', icon:'⚡', label:'Hızlı filtre çipleri', desc:'Rafta var, ₺100 altı, 200 sayfa altı, yeni gelen' },
+  { k:'cocuk',    icon:'🧸', label:'Çocuk Köşesi kartı', desc:'Çocuk kitapları kısayolu' },
+  { k:'gelismis', icon:'⚙', label:'Gelişmiş arama',     desc:'Tür, sayfa, fiyat, yayınevi, süre filtreleri' },
+  { k:'etiket',   icon:'🏷', label:'Etiket bulutu / popüler etiketler', desc:'Sayfa altındaki etiket alanı' },
+  { k:'gorunum',  icon:'⊞', label:'Görünüm düğmeleri',  desc:'Normal / kompakt / grid / liste seçimi' },
+  { k:'oneri',    icon:'🎲', label:'Boş aramada öneri',  desc:'Arama yapılmadan 3 rastgele kitap göster' },
+  { k:'okuma',    icon:'♡', label:'Okuyacağım / Favori düğmeleri', desc:'Künye kartında müşteri listeleri' },
+];
+let _homeOpts = {};
+try { _homeOpts = JSON.parse(localStorage.getItem('nora_home_opts') || '{}') || {}; } catch(e) { _homeOpts = {}; }
+function homeOpt(k){ return !!_homeOpts[k]; }
+function applyHomeOptions(){
+  HOME_OPTS.forEach(o => document.body.classList.toggle('ho-' + o.k, homeOpt(o.k)));
+}
+async function loadHomeOptions(){
+  try {
+    const r = await api('settings?key=eq.home_options&select=value');
+    if (r.ok) { const rows = await r.json(); if (rows.length && rows[0].value) { _homeOpts = JSON.parse(rows[0].value) || {}; localStorage.setItem('nora_home_opts', JSON.stringify(_homeOpts)); } }
+  } catch(e) {}
+  applyHomeOptions();
+}
+
+if (LITE_MODE) {
+  _homeOpts = _homeOpts || {};
+  applyHomeOptions();
+  // Veri yükleyicileri yalnızca seçenek açıksa çalışsın
+  const _wrap = (orig, key) => async function(){ return homeOpt(key) ? orig.apply(this, arguments) : undefined; };
+  // checkBirthdays / loadDailyBook / loadNowPlaying / showHeroQuote önceki bölümde no-op'a çevrildi → orijinalleri geri al
+  checkBirthdays = _wrap(_origLiteFns.checkBirthdays, 'ozelGun');
+  loadDailyBook = _wrap(_origLiteFns.loadDailyBook, 'gununKitabi');
+  loadNowPlaying = _wrap(_origLiteFns.loadNowPlaying, 'calan');
+  showHeroQuote = _wrap(_origLiteFns.showHeroQuote, 'alinti');
+
+  // Boş aramada hiçbir şey gösterme (öneri seçeneği kapalıysa)
+  const _dsLite = doSearch;
+  doSearch = function(){
+    const q = (document.getElementById('searchInput')?.value || '').trim();
+    const pMin = parseInt(document.getElementById('pageMin')?.value) || null, pMax = parseInt(document.getElementById('pageMax')?.value) || null;
+    const empty = !q && activeFilter === 'Tümü' && activeGenres.size === 0 && !pMin && !pMax && minRating === 0 && !activeTag && !document.getElementById('filterPublisher')?.value && !_kidsMode && !qfActive();
+    if (empty && !homeOpt('oneri')) {
+      const c = document.getElementById('bookResults'), t = document.getElementById('resultsTitle');
+      if (c) c.innerHTML = ''; if (t) t.textContent = '';
+      const si = document.getElementById('smartInfo'); if (si) si.style.display = 'none';
+      return;
+    }
+    return _dsLite.apply(this, arguments);
+  };
+  _cardView = 'normal';
+
+  // ---- Satır: başlık + yazar solda, BÜYÜK raf rozeti sağda ----
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const statusChip = b => {
+    if (b.status === 'satista') return `<span class="lr-chip lr-sale">₺ Satışta${b.price ? ' · ' + b.price + '₺' : ''}</span>`;
+    if (b.status === 'askida') return '<span class="lr-chip lr-hold">❤ Askıda</span>';
+    if (b.status === 'borrowed') return '<span class="lr-chip lr-out">⏳ Ödünçte</span>';
+    if (b.status === 'ev-koleksiyon') return '<span class="lr-chip lr-out">🏠 Ev koleksiyonu</span>';
+    return '';
+  };
+  renderBookCard = function(b){
+    if (!b) return '';
+    const e = copyIndex().get(copyKey(b));
+    const copies = e && e.n > 1 ? `<span class="lr-chip lr-copies" title="Raflar: ${escH([...e.shelves].join(', '))}">${e.n} adet</span>` : '';
+    const shelf = (b.shelf || '').trim();
+    const shelfHtml = shelf
+      ? `<div class="lr-shelf"><span class="lr-shelf-l">RAF</span><span class="lr-shelf-v">${escH(shelf)}</span></div>`
+      : `<div class="lr-shelf lr-noshelf"><span class="lr-shelf-l">RAF</span><span class="lr-shelf-v">—</span></div>`;
+    return `<div class="lite-row" onclick="openDetail(${b.id})" role="button" tabindex="0">
+      <div class="lr-main"><div class="lr-title">${escH(b.title)}${copies}${statusChip(b)}</div><div class="lr-author">${escH(b.author || '')}</div></div>${shelfHtml}</div>`;
+  };
+
+  // ---- Künye kartı: tek pencerede, kaydırmadan okunur ----
+  openDetail = async function(id){
+    const b = books.find(x => x.id === id);
+    if (!b) { showToast('Kitap bulunamadı'); return; }
+    _currentDetailId = id;
+    const pill = b.status === 'satista' ? `<span class="kn-pill kn-sale">Satışta${b.price ? ' · ' + b.price + '₺' : ''}</span>`
+      : b.status === 'askida' ? '<span class="kn-pill kn-hold">Askıda</span>'
+      : b.status === 'borrowed' ? '<span class="kn-pill kn-out">Ödünçte</span>'
+      : b.status === 'ev-koleksiyon' ? '<span class="kn-pill kn-out">Ev koleksiyonu</span>'
+      : '<span class="kn-pill kn-ok">Katalogda</span>';
+    const pubLine = [b.publisher, b.year, b.pages ? b.pages + ' sayfa' : ''].filter(Boolean).map(escH).join(' · ');
+    const genre = (b.genre || '').split(',').map(t => t.trim()).filter(t => t && t !== 'gizli-raf');
+    const tags = (b.tags || '').split(',').map(t => t.trim()).filter(Boolean).filter(t => !/^yaş\s*:/i.test(t));
+    const seen = new Set(); const all = [...genre, ...tags].filter(t => { const k = normalize(t); if (seen.has(k)) return false; seen.add(k); return true; });
+    const shelf = (b.shelf || '').trim();
+    const cover = b.cover_url
+      ? `<img src="${escH(b.cover_url)}" alt="" onerror="this.outerHTML='<div class=&quot;kn-nocover&quot;>▣</div>'">`
+      : '<div class="kn-nocover">▣</div>';
+    const copiesE = copyIndex().get(copyKey(b));
+    const others = copiesE && copiesE.n > 1 ? `<div class="kn-copies">Bu kitaptan ${copiesE.n} adet var · raflar: ${escH([...copiesE.shelves].join(', '))}</div>` : '';
+    const actions = homeOpt('okuma') ? `<div class="kn-actions"><button class="btn-readlist" onclick="toggleReadList(${b.id},'want')">+ Okuyacağım</button><button class="btn-readlist" onclick="toggleReadList(${b.id},'done')">Okudum</button><button class="btn-readlist" onclick="toggleFavorite(${b.id})">♡ Favori</button></div>` : '';
+    document.getElementById('detailContent').innerHTML = `<div class="kunye">
+      <div class="kn-head"><span class="kn-hl">KİTAP KÜNYESİ · #${String(b.id).padStart(6, '0')}</span>${pill}</div>
+      <div class="kn-body">
+        <div class="kn-cover">${cover}</div>
+        <div class="kn-info">
+          <div class="kn-title">${escH(b.title)}</div>
+          <div class="kn-author">${escH(b.author || '')}</div>
+          ${b.translator ? `<div class="kn-line">Çeviren: ${escH(b.translator)}</div>` : (b.preparer ? `<div class="kn-line">Hazırlayan: ${escH(b.preparer)}</div>` : '')}
+          ${pubLine ? `<div class="kn-line">${pubLine}</div>` : ''}
+          ${b.isbn ? `<div class="kn-line">ISBN: ${escH(b.isbn)}</div>` : ''}
+          <div class="kn-tags">${all.map(t => `<span class="kn-tag">${escH(t)}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div class="kn-shelf${shelf ? '' : ' kn-noshelf'}"><span class="kn-shelf-l">RAF</span><span class="kn-shelf-v">${shelf ? escH(shelf) : 'belirtilmemiş'}</span></div>
+      ${others}${actions}
+    </div>`;
+    document.getElementById('detailOverlay').classList.add('open');
+    try { const ls = JSON.parse(localStorage.getItem(LAST_SEEN_KEY) || '{}'); ls[id] = Date.now(); localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(ls)); } catch(e) {}
+  };
+  // Enter ile satır açma
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('lite-row')) e.target.click(); });
+
+  // ---- Yönetim → Özellikler paneli: ana sayfa seçenekleri ----
+  loadOzelliklerPanel = function(){
+    const el = document.getElementById('ozelliklerList'); if (!el) return;
+    el.innerHTML = HOME_OPTS.map(o => {
+      const on = homeOpt(o.k);
+      return `<label style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;">
+        <input type="checkbox" class="ozellik-toggle" data-key="${o.k}" ${on ? 'checked' : ''} style="width:18px;height:18px;cursor:pointer;accent-color:var(--zone-phosphor);flex-shrink:0;">
+        <span style="font-size:1rem;flex-shrink:0;width:24px;">${o.icon}</span>
+        <div style="flex:1;"><div style="font-family:'Courier Prime',monospace;font-size:0.78rem;color:var(--ink);">${o.label}</div>
+        <div style="font-family:'Courier Prime',monospace;font-size:0.62rem;color:var(--ink-faint);">${o.desc}</div></div>
+        <span id="ozellikState_${o.k}" style="font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:1px;color:${on ? '#2a7a2a' : '#c84040'};min-width:40px;text-align:right;">${on ? 'AÇIK' : 'KAPALI'}</span>
+      </label>`;
+    }).join('');
+    el.querySelectorAll('.ozellik-toggle').forEach(cb => cb.addEventListener('change', () => {
+      const s = document.getElementById('ozellikState_' + cb.dataset.key);
+      if (s) { s.textContent = cb.checked ? 'AÇIK' : 'KAPALI'; s.style.color = cb.checked ? '#2a7a2a' : '#c84040'; }
+    }));
+    const head = document.querySelector('#panelOzellikler > div'); if (head) head.textContent = '> ANA SAYFA — müşterinin ana ekranda neler göreceğini seç';
+    const note = document.querySelector('#panelOzellikler > div:nth-child(2)'); if (note) note.textContent = 'Ana sayfa varsayılan olarak sadece arama kutusudur. Burada açtığın öğeler müşteriye görünür. Menü ve Raf görünümü üst çubukta her zaman açıktır.';
+  };
+  saveFeatureFlags = async function(){
+    const nv = {}; document.querySelectorAll('.ozellik-toggle').forEach(cb => { nv[cb.dataset.key] = cb.checked; });
+    const msg = document.getElementById('ozelliklerSaveMsg'); if (msg) { msg.textContent = 'Kaydediliyor...'; msg.style.color = 'var(--ink-faint)'; }
+    _homeOpts = nv; try { localStorage.setItem('nora_home_opts', JSON.stringify(nv)); } catch(e) {}
+    applyHomeOptions();
+    try {
+      const chk = await api('settings?key=eq.home_options&select=key'); const exists = chk.ok && (await chk.json()).length > 0;
+      const res = exists ? await api('settings?key=eq.home_options', { method:'PATCH', body: JSON.stringify({ value: JSON.stringify(nv) }) })
+                         : await api('settings', { method:'POST', body: JSON.stringify({ key:'home_options', value: JSON.stringify(nv) }) });
+      if (msg) { msg.textContent = res.ok ? '✓ Kaydedildi — tüm cihazlarda geçerli' : '✗ Sunucuya kaydedilemedi (bu cihazda geçerli)'; msg.style.color = res.ok ? '#2a7a2a' : '#c84040'; }
+    } catch(e) { if (msg) { msg.textContent = '✗ Bağlantı hatası (bu cihazda geçerli)'; msg.style.color = '#c84040'; } }
+    try { doSearch(); } catch(e) {}
+  };
+  loadHomeOptions();
+}
+
+if (LITE_MODE) {
+  // İlk ziyaret karşılama ekranı / tur kapalı
+  showFirstVisitTour = function(){}; showWelcomeScreen = function(){};
+  try { localStorage.setItem('nora_toured', '1'); } catch(e) {}
+  const wo = document.getElementById('welcomeOverlay'); if (wo) wo.remove();
+}
+
+if (LITE_MODE) {
+  // ---- Canlı arama: yazarken sonuçlar satır satır gelir (Google mantığı) ----
+  const _osiBase = onSearchInput;
+  onSearchInput = function(){
+    const el = document.getElementById('searchInput'); const val = (el.value || '').trim();
+    const cleaned = val.replace(/[-\s]/g, '');
+    if (val.startsWith('/') || /^97[89]\d{10}$|^\d{10}$/.test(cleaned)) return _osiBase.apply(this, arguments);
+    const ac = document.getElementById('autocompleteList'); if (ac) ac.style.display = 'none';
+    clearTimeout(_searchDebounceTimer);
+    _searchDebounceTimer = setTimeout(() => {
+      window.__live = true; clearTimeout(window.__liveT); window.__liveT = setTimeout(() => { window.__live = false; }, 2500);
+      if (!val || val.length >= 2) doSearch();
+    }, 350);
+  };
+  const _lmrBase = logMissRemote; logMissRemote = function(q){ if (window.__live) return; return _lmrBase.apply(this, arguments); };
+  const _srsBase = saveRecentSearch; saveRecentSearch = function(q){ if (window.__live) return; return _srsBase.apply(this, arguments); };
+
+  // ---- Mobil alt çubuk: Pano → Menü (çubuk script'ten sonra gelir; DOM hazır olunca uygula) ----
+  const fixMob = () => {
+    const mp = document.getElementById('mobBtnPano'); if (!mp || mp.dataset.lite) return;
+    mp.dataset.lite = '1'; mp.setAttribute('onclick', "mobNav('menu',this)");
+    const ic = mp.querySelector('.mob-nav-icon'), lb = mp.querySelector('.mob-nav-label'); if (ic) ic.textContent = '☕'; if (lb) lb.textContent = 'Menü';
+  };
+  fixMob(); document.addEventListener('DOMContentLoaded', fixMob); window.addEventListener('load', fixMob);
+}
 
 </script>
 <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Sayfa sesi">🔊 SES</button>
