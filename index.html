@@ -1899,6 +1899,26 @@ body.lite .detail-close { color:#ddd; border-color:#555; background:#161616; flo
 body.lite #welcomeOverlay { display:none !important; }
 body.lite #bootScreen { display:none !important; }
 
+/* çift arama + sticky düzeltmesi */
+body.lite .customer-hero { position:static !important; }
+body.lite .search-box-wrap { max-width:900px; }
+body.lite #dualSearch { display:flex; gap:12px; align-items:flex-start; }
+body.lite #dualSearch > #searchWrap { flex:1.5; min-width:0; max-width:none; margin:0; }
+body.lite #tagSearchWrap { flex:1; min-width:0; position:relative; }
+body.lite #tagRow { margin:0; }
+body.lite #tagRow input { width:100%; }
+body.lite .btn-search { display:none !important; }
+body.lite #searchWrap input#searchInput, body.lite #tagInput { font-size:1rem; padding:15px 14px; }
+.ts-list { display:none; position:absolute; left:-2px; right:-2px; top:100%; z-index:60; background:var(--paper); border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); max-height:320px; overflow-y:auto; }
+.ts-i { display:flex; justify-content:space-between; gap:10px; padding:10px 12px; cursor:pointer; border-bottom:1px dashed var(--border); font-family:'Courier Prime',monospace; font-size:.85rem; color:var(--ink); }
+.ts-i em { font-style:normal; font-size:.65rem; color:var(--ink-faint); white-space:nowrap; align-self:center; }
+.ts-i:hover, .ts-i.on { background:#ffd24a; color:#111; }
+.ts-none { padding:12px; font-family:'Courier Prime',monospace; font-size:.78rem; color:var(--ink-faint); }
+#tagResultsSection { max-width:760px; margin:18px auto 0; padding:0 16px 60px; }
+.tr-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border-dark); font-family:'Courier Prime',monospace; font-size:.85rem; color:var(--ink); }
+.tr-head button { background:none; border:1px solid var(--border-dark); font-family:'Courier Prime',monospace; font-size:.7rem; padding:4px 10px; cursor:pointer; color:var(--ink); }
+@media (max-width:480px){ body.lite #dualSearch { gap:8px; } body.lite #searchWrap input#searchInput, body.lite #tagInput { font-size:.85rem; padding:13px 10px; } }
+
 </style>
 </head>
 <body class="lite">
@@ -25673,6 +25693,131 @@ if (LITE_MODE) {
     const ic = mp.querySelector('.mob-nav-icon'), lb = mp.querySelector('.mob-nav-label'); if (ic) ic.textContent = '☕'; if (lb) lb.textContent = 'Menü';
   };
   fixMob(); document.addEventListener('DOMContentLoaded', fixMob); window.addEventListener('load', fixMob);
+}
+
+/* =====================================================================
+   ÇİFT ARAMA: solda kitap, sağda etiket (tahmine dayalı) — sonuçlar ayrı
+   ===================================================================== */
+if (LITE_MODE) {
+  const sw = document.getElementById('searchWrap');
+  if (sw && !document.getElementById('dualSearch')) {
+    const dual = document.createElement('div'); dual.id = 'dualSearch';
+    sw.parentNode.insertBefore(dual, sw); dual.appendChild(sw);
+    const tb = document.createElement('div'); tb.id = 'tagSearchWrap';
+    tb.innerHTML = `<div class="search-row" id="tagRow"><input type="text" id="tagInput" placeholder="🏷 etiket ara..." autocomplete="off" aria-label="Etiket ara"><div id="tagSuggest" class="autocomplete-list ts-list"></div></div>`;
+    dual.appendChild(tb);
+    const rs = document.getElementById('resultsSection');
+    const ts = document.createElement('div'); ts.id = 'tagResultsSection';
+    ts.innerHTML = `<div id="tagResultsHead"></div><div id="tagResults"></div>`;
+    if (rs) rs.after(ts);
+    const lab = document.createElement('div'); lab.id = 'dualLabels';
+  }
+  let _tIdx = null, _tRef = null, _tN = -1;
+  const escT = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function tagIndex(){
+    if (_tIdx && _tRef === books && _tN === books.length) return _tIdx;
+    const m = new Map();
+    books.forEach(b => {
+      if (!nvLive(b)) return;
+      const seen = new Set();
+      (b.tags || '').split(',').forEach(t => {
+        t = t.trim(); if (!t) return; const k = normalize(t); if (!k || seen.has(k)) return; seen.add(k);
+        const e = m.get(k) || { label: t, n: 0 }; e.n++; m.set(k, e);
+      });
+    });
+    _tIdx = m; _tRef = books; _tN = books.length; return m;
+  }
+  function tagPredict(q){
+    const nq = normalize(q).trim(); const idx = tagIndex(); const out = [];
+    if (!nq) { return [...idx.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 8).map(([k, e]) => ({ k, label: e.label, n: e.n })); }
+    idx.forEach((e, k) => {
+      let sc = 9;
+      if (k === nq) sc = 0;
+      else if (k.startsWith(nq)) sc = 1;
+      else if (k.split(/\s+/).some(w => w.startsWith(nq))) sc = 2;
+      else if (k.includes(nq)) sc = 3;
+      else if (nq.length >= 4 && typeof editDist === 'function' && (editDist(nq, k.slice(0, nq.length)) <= 1 || k.split(/\s+/).some(w => w.length >= 4 && editDist(nq, w) <= 1))) sc = 4;
+      if (sc < 9) out.push({ k, label: e.label, n: e.n, sc });
+    });
+    return out.sort((a, b) => a.sc - b.sc || b.n - a.n || a.label.length - b.label.length).slice(0, 8);
+  }
+  let _tSel = -1, _tList = [];
+  function renderTagSuggest(){
+    const box = document.getElementById('tagSuggest'); if (!box) return;
+    const q = document.getElementById('tagInput').value;
+    _tList = tagPredict(q); _tSel = -1;
+    if (!_tList.length) { box.innerHTML = q.trim() ? '<div class="ts-none">Bu etiket yok</div>' : ''; box.style.display = q.trim() ? 'block' : 'none'; return; }
+    box.innerHTML = (q.trim() ? '' : '<div class="autocomplete-divider">POPÜLER ETİKETLER</div>') +
+      _tList.map((t, i) => `<div class="ts-i" data-i="${i}" onmousedown="event.preventDefault();pickTag(${i})"><span>${escT(t.label)}</span><em>${t.n} kitap</em></div>`).join('');
+    box.style.display = 'block';
+  }
+  function hideTagSuggest(){ const b = document.getElementById('tagSuggest'); if (b) b.style.display = 'none'; }
+  window.pickTag = function(i){ const t = _tList[i]; if (!t) return; showTagResults(t.k, t.label); };
+  function clearBookSearch(){
+    const si = document.getElementById('searchInput'); if (si) si.value = '';
+    const ac = document.getElementById('autocompleteList'); if (ac) ac.style.display = 'none';
+    const c = document.getElementById('bookResults'), t = document.getElementById('resultsTitle'); if (c) c.innerHTML = ''; if (t) t.textContent = '';
+    const si2 = document.getElementById('smartInfo'); if (si2) si2.style.display = 'none';
+  }
+  function clearTagResults(keepInput){
+    const h = document.getElementById('tagResultsHead'), r = document.getElementById('tagResults');
+    if (h) h.innerHTML = ''; if (r) r.innerHTML = '';
+    if (!keepInput) { const i = document.getElementById('tagInput'); if (i) i.value = ''; }
+    window._activeTagKey = null;
+  }
+  window.clearTagSearch = function(){ clearTagResults(false); hideTagSuggest(); };
+  window.showTagResults = function(key, label){
+    const list = collapseCopies(books.filter(b => nvLive(b) && (b.tags || '').split(',').some(t => normalize(t.trim()) === key))
+      .sort((a, b) => (a.title || '').localeCompare(b.title || '', 'tr')));
+    clearBookSearch();
+    window._activeTagKey = key;
+    document.getElementById('tagInput').value = label; hideTagSuggest();
+    document.getElementById('tagResultsHead').innerHTML = `<div class="tr-head"><span>🏷 <b>${escT(label)}</b> — ${list.length} kitap</span><button onclick="clearTagSearch()">✕ Temizle</button></div>`;
+    document.getElementById('tagResults').innerHTML = list.length ? list.map(renderBookCard).join('') : '<div class="ts-none">Bu etikette kitap yok</div>';
+    const h = document.getElementById('tagResultsHead'); if (h && h.scrollIntoView) { try { h.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch(e) {} }
+  };
+  // Künyedeki etiketlere tıklayınca o etiketin kitapları
+  window.tagPillClick = function(txt){
+    closeDetail();
+    const k = normalize(txt);
+    if (tagIndex().has(k)) showTagResults(k, tagIndex().get(k).label);
+    else { clearTagResults(false); const si = document.getElementById('searchInput'); si.value = txt; doSearch(); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const ti = document.getElementById('tagInput');
+  if (ti) {
+    ti.addEventListener('input', () => { renderTagSuggest(); if (!ti.value.trim()) clearTagResults(true); });
+    ti.addEventListener('focus', renderTagSuggest);
+    ti.addEventListener('blur', () => setTimeout(hideTagSuggest, 150));
+    ti.addEventListener('keydown', e => {
+      const box = document.getElementById('tagSuggest');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); if (!_tList.length) return;
+        _tSel = (_tSel + (e.key === 'ArrowDown' ? 1 : -1) + _tList.length) % _tList.length;
+        box.querySelectorAll('.ts-i').forEach((el, i) => el.classList.toggle('on', i === _tSel));
+      } else if (e.key === 'Enter') { e.preventDefault(); pickTag(_tSel >= 0 ? _tSel : 0); }
+      else if (e.key === 'Escape') hideTagSuggest();
+    });
+  }
+  // Kitap araması başlayınca etiket sonuçları temizlensin
+  const _osiDual = onSearchInput;
+  onSearchInput = function(){ if ((document.getElementById('searchInput').value || '').trim()) clearTagResults(false); return _osiDual.apply(this, arguments); };
+  // Künyede etiket tıklanabilir
+  const _odDual = openDetail;
+  openDetail = async function(id){
+    const r = await _odDual.apply(this, arguments);
+    document.querySelectorAll('#detailContent .kn-tag').forEach(el => { el.style.cursor = 'pointer'; el.onclick = () => tagPillClick(el.textContent); });
+    return r;
+  };
+}
+
+if (LITE_MODE) {
+  // Sabit, açık placeholder (dönen placeholder animasyonu kapalı)
+  const si = document.getElementById('searchInput');
+  if (si) {
+    si.setAttribute('placeholder', '📖 kitap veya yazar ara...');
+    try { Object.defineProperty(si, 'placeholder', { configurable: true, get(){ return '📖 kitap veya yazar ara...'; }, set(v){} }); } catch(e) {}
+  }
 }
 
 </script>
