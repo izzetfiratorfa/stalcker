@@ -1832,6 +1832,12 @@ body.kids-mode #searchInput{font-size:1.05rem}
 .nv-recent .nv-item input{flex:1;font-size:.78rem}
 .nv-copies{display:inline-block;margin-left:8px;font-family:'Courier Prime',monospace;font-size:.62rem;font-weight:400;letter-spacing:1px;padding:1px 7px;border:1px solid var(--zone-sepia);color:var(--zone-sepia);vertical-align:middle}
 
+/* LITE mod */
+body.lite header .dropdown, body.lite #btnAuthOpen, body.lite #userBadge,
+body.lite header button[onclick*="openProfileModal"], body.lite #heroQuote, body.lite #dailyBookWrap,
+body.lite #miniNowPlaying { display:none !important; }
+body.lite .mob-more-item:not([onclick*="showAdminLogin"]) { display:none !important; }
+
 </style>
 </head>
 <body>
@@ -4676,7 +4682,7 @@ const SB_DIRECT = 'https://higpqbetbrzjiiyukkjn.supabase.co';
 let _sbBase = SUPABASE_URL;
 try { const sv = localStorage.getItem('sb_base'); if (sv === SB_DIRECT || sv === SUPABASE_URL) _sbBase = sv; } catch(e) {}
 const api = async (path, opts = {}) => {
-  const one = base => fetch(`${base}/rest/v1/${path}`, {
+  const one = base => { const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 15000); return fetch(`${base}/rest/v1/${path}`, {
     headers: {
       'apikey': SUPABASE_KEY,
       'Authorization': `Bearer ${SUPABASE_KEY}`,
@@ -4684,8 +4690,9 @@ const api = async (path, opts = {}) => {
       'Prefer': opts.prefer || 'return=representation',
       ...opts.headers
     },
+    signal: ac.signal,
     ...opts
-  });
+  }).finally(() => clearTimeout(tm)); };
   const order = [_sbBase, _sbBase === SUPABASE_URL ? SB_DIRECT : SUPABASE_URL];
   let lastRes = null, lastErr = null;
   for (const base of order) {
@@ -4693,10 +4700,11 @@ const api = async (path, opts = {}) => {
       const r = await one(base);
       if (r.status < 500) {
         if (base !== _sbBase) { _sbBase = base; try { localStorage.setItem('sb_base', base); } catch(e) {} }
+        window.__sbDiag = {};
         return r;
       }
-      lastRes = r;
-    } catch(e) { lastErr = e; }
+      lastRes = r; (window.__sbDiag = window.__sbDiag || {})[base === SB_DIRECT ? 'direkt' : 'proxy'] = 'HTTP ' + r.status;
+    } catch(e) { lastErr = e; (window.__sbDiag = window.__sbDiag || {})[base === SB_DIRECT ? 'direkt' : 'proxy'] = (e && e.name === 'AbortError') ? 'zaman aşımı' : String(e && e.message || e); }
   }
   if (lastRes) return lastRes;
   throw lastErr;
@@ -4716,7 +4724,7 @@ const FEATURE_FLAGS_DEFAULT = {
   // Onaylanan Katman 1 — bunlar flag sisteminde YOK, çünkü zaten hep açık:
   // search (arama), shelfview (raf), iletisim, manifesto, favoriler/okuma listesi
   quotes: false, universe: false, stats: false, mood: false, blind: false,
-  wheel: false, covers: false, pano: false, menu: false, diary: false,
+  wheel: false, covers: false, pano: false, menu: true, diary: false,
   sahaf: false, radio: false, sozluk: false, askida: false, profile: false,
   badges: false, serendipity: false, oda: false, library3d: false, harita: false,
 };
@@ -25333,6 +25341,83 @@ async function postBookRobust(row, prefer){
   }
   return {ok:false,status:0,err:last||'bilinmeyen hata'};
 }
+
+/* =====================================================================
+   LITE MOD — sadece kitap arama, raf görünümü, menü (+ yönetim)
+   Geri almak için: LITE_MODE = false
+   ===================================================================== */
+const LITE_MODE = true;
+const LITE_VIEWS = new Set(['customer','shelfview','menu','admin']);
+if (LITE_MODE) {
+  document.body.classList.add('lite');
+  const _afBase = applyFeatureFlags;
+  applyFeatureFlags = function(){
+    Object.keys(FEATURE_FLAGS_DEFAULT).forEach(k => { _featureFlags[k] = (k === 'menu'); });
+    _afBase.apply(this, arguments);
+  };
+  isViewBlocked = function(v){ return !LITE_VIEWS.has(v); };
+  const _noop = async function(){};
+  checkBirthdays = _noop; loadDailyBook = _noop; loadNowPlaying = _noop; loadIkramList = _noop; showHeroQuote = _noop;
+  // Başlığa Menü düğmesi
+  const hb = document.getElementById('btnShelfView');
+  if (hb && !document.getElementById('btnLiteMenu')) {
+    const b = document.createElement('button');
+    b.className = 'btn-mode'; b.id = 'btnLiteMenu'; b.textContent = '☕ Menü';
+    b.onclick = () => showView('menu');
+    hb.after(b);
+  }
+  // Mobil alt çubuk: Pano → Menü
+  const mp = document.getElementById('mobBtnPano');
+  if (mp) { mp.setAttribute('onclick', "mobNav('menu',this)"); const ic = mp.querySelector('.mob-nav-icon'), lb = mp.querySelector('.mob-nav-label'); if (ic) ic.textContent = '☕'; if (lb) lb.textContent = 'Menü'; }
+  const _vBase = showView;
+  showView = async function(v){
+    const r = await _vBase.apply(this, arguments);
+    const lm = document.getElementById('btnLiteMenu'); if (lm) lm.classList.toggle('active', v === 'menu');
+    return r;
+  };
+  applyFeatureFlags();
+  if ((location.hash||'').toLowerCase() === '#menu') setTimeout(() => showView('menu'), 300);
+}
+
+/* =====================================================================
+   KATALOG ÖNBELLEĞİ — sunucuya ulaşılamazsa son kayıtlı liste gösterilir
+   ===================================================================== */
+const CAT_DB = 'nora_catalog', CAT_STORE = 'kv';
+function catIdb(){ return new Promise((res, rej) => { try { const r = indexedDB.open(CAT_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(CAT_STORE); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e) { rej(e); } }); }
+async function catSave(list){
+  try { const db = await catIdb(); await new Promise((res, rej) => { const tx = db.transaction(CAT_STORE, 'readwrite'); tx.objectStore(CAT_STORE).put({ts: Date.now(), books: list}, 'books'); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); return true; }
+  catch(e) { return false; }
+}
+async function catLoad(){
+  try { const db = await catIdb(); return await new Promise((res, rej) => { const rq = db.transaction(CAT_STORE).objectStore(CAT_STORE).get('books'); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => rej(rq.error); }); }
+  catch(e) { return null; }
+}
+function catBanner(html){
+  let el = document.getElementById('catBanner');
+  if (!html) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'catBanner';
+    el.style.cssText = 'position:sticky;top:0;z-index:900;background:#8a3b12;color:#fff;font:0.72rem/1.5 "Courier Prime",monospace;padding:8px 14px;text-align:center;letter-spacing:.5px';
+    const hdr = document.querySelector('header'); if (hdr) hdr.after(el); else document.body.prepend(el);
+  }
+  el.innerHTML = html;
+}
+function catDiag(){ const d = window.__sbDiag || {}; const k = Object.keys(d); return k.length ? ' (' + k.map(x => x + ': ' + d[x]).join(' · ') + ')' : ''; }
+const _fbCat = fetchBooks;
+fetchBooks = async function(){
+  const prev = books;
+  await _fbCat.apply(this, arguments);
+  if (books.length) { catBanner(''); catSave(books); return; }
+  if (prev && prev.length) { books = prev; catBanner('⚠ Sunucuya ulaşılamadı' + catDiag() + ' — son yüklenen liste gösteriliyor. <u style="cursor:pointer" onclick="retryCatalog()">Yeniden dene</u>'); return; }
+  const c = await catLoad();
+  if (c && c.books && c.books.length) {
+    books = c.books;
+    catBanner('⚠ Sunucuya ulaşılamadı' + catDiag() + ' — ' + new Date(c.ts).toLocaleString('tr-TR') + ' tarihli kayıtlı katalog gösteriliyor. <u style="cursor:pointer" onclick="retryCatalog()">Yeniden dene</u>');
+  } else {
+    catBanner('⛔ Katalog yüklenemedi' + catDiag() + '. <u style="cursor:pointer" onclick="retryCatalog()">Yeniden dene</u>');
+  }
+};
+async function retryCatalog(){ catBanner('↻ Yeniden deneniyor…'); await fetchBooks(); try { buildFilters(); doSearch(); renderAdminTable(); } catch(e) {} }
 
 </script>
 <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Sayfa sesi">🔊 SES</button>
